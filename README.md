@@ -1,6 +1,6 @@
 # Arkhron [D&D5e] — Bastion Manager
 
-Free initial release (0.1.0) for Foundry VTT V14 and D&D5e 5.3.0+. Requires Arkhron Hub 0.8.5 or later.
+Free release for Foundry VTT V14 and D&D5e 5.3.0+. Requires Arkhron Hub 0.8.5 or later.
 
 ## Features
 
@@ -15,7 +15,13 @@ Free initial release (0.1.0) for Foundry VTT V14 and D&D5e 5.3.0+. Requires Arkh
 
 Manifest: https://raw.githubusercontent.com/DMArkhron/Arkhron-Bastion-Manager/main/module.json
 
-Enable Arkhron Hub and Bastion Manager in a D&D5e world. Open the Hub, click Bastion Manager, then create a bastion as GM. Add facilities in the native character sheet; the dashboard reads those items. This initial release does not reproduce the DMG text, automate orders, perform financial transactions, or advance time.
+Enable Arkhron Hub and Bastion Manager in a D&D5e world. Open the Hub, click Bastion Manager, then create a bastion as GM.
+
+### 0.2.0 — Facilities and orders
+
+- Create basic facilities directly or drag a native facility from the Items directory or compendium onto its owner's drop zone.
+- Special facilities are limited by the native character level and facility slots.
+- Issue available native orders, including construction and enlargement, directly from the facility card. The system handles its normal dialogs, payments and progress. The module does not advance time or reproduce paid DMG content.
 
 ## Development
 

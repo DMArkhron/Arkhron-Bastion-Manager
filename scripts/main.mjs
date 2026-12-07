@@ -11,15 +11,18 @@ const documents=()=>game.journal.filter(allowed).sort((a,b)=>a.name.localeCompar
 const allOwners=ids=>ids.map(id=>game.actors.get(id)).filter(a=>a?.type==="character");
 const readable=a=>gm()||a.testUserPermission(game.user,"OBSERVER");
 const canOwn=(a,u)=>a.testUserPermission(u,"OWNER");
+const escape=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const ownership=owners=>ownershipFor(allOwners(owners),Array.from(game.users),canOwn);
 const label=(namespace,key)=>{if(!key)return "—";const k=namespace+key;return game.i18n.has(k)?game.i18n.localize(k):key;};
 let app=null;
 function nativeFacility(owner,facility){
+ const actor=game.actors.get(owner.id),item=actor?.items.get(facility.id);
+ const actions=Array.from(item?.system.activities??[]).filter(a=>a.type==="order").map(a=>({id:a.id,name:a.name,enabled:!!a.canUse&&!facility.progress}));
  const facilityType=CONFIG.DND5E.facilities?.types?.[facility.type];
  const typeLabel=facilityType?.label?game.i18n.localize(facilityType.label):facility.type;
  const sizeConfig=CONFIG.DND5E.facilities?.sizes?.[facility.size];
  const orderConfig=CONFIG.DND5E.facilities?.orders?.[facility.order];
- return {...facility,ownerId:owner.id,typeLabel,sizeLabel:sizeConfig?.label?game.i18n.localize(sizeConfig.label):facility.size,
+ return {...facility,ownerId:owner.id,editable:!!actor?.isOwner,actions,typeLabel,sizeLabel:sizeConfig?.label?game.i18n.localize(sizeConfig.label):facility.size,
    orderLabel:orderConfig?.label?game.i18n.localize(orderConfig.label):label("DND5E.FACILITY.Orders.",facility.order),
    status:tr(facility.disabled?"Disabled":facility.built?"Operational":"Under construction"),statusClass:facility.disabled?"disabled":facility.built?"ready":"building"};
 }
@@ -46,7 +49,7 @@ class BastionDashboard extends Base{
   const docs=documents(),doc=docs.find(d=>d.id===this.selectedId)??docs[0];
   if(doc)this.selectedId=doc.id;
   const meta=doc?metadata(doc):null,owners=meta?allOwners(meta.owners).filter(readable).map(summarizeOwner):[];
-  for(const owner of owners)owner.facilities=owner.facilities.map(f=>nativeFacility(owner,f));
+  for(const owner of owners){owner.editable=!!game.actors.get(owner.id)?.isOwner;owner.facilities=owner.facilities.map(f=>nativeFacility(owner,f));}
   const facilities=owners.flatMap(o=>o.facilities),scene=meta?.sceneId?game.scenes.get(meta.sceneId):null;
   const sceneVisible=scene&&(gm()||scene.visible);
   const editDoc=this.editing==="new"?null:doc,edit=editDoc?metadata(editDoc):normalizeBastion({});
@@ -69,6 +72,28 @@ class BastionDashboard extends Base{
   on("[data-cancel]",()=>{this.editing=false;this.render();});
   on("[data-owner]",e=>{const a=game.actors.get(e.currentTarget.dataset.owner);if(a&&readable(a))a.sheet.render({force:true});});
   on("[data-facility]",e=>{const a=game.actors.get(e.currentTarget.dataset.actor),item=a?.items.get(e.currentTarget.dataset.facility);if(a&&readable(a)&&item?.type==="facility")item.sheet.render({force:true});});
+  const linked=id=>{const doc=game.journal.get(this.selectedId),a=game.actors.get(id);return doc&&allowed(doc)&&metadata(doc).owners.includes(id)&&a?.isOwner?a:null;};
+  const run=async fn=>{try{await fn();}catch(err){console.error(ID,err);ui.notifications.warn(tr("Action unavailable."));}};
+  on("[data-add-basic]",e=>run(async()=>{
+   const actor=linked(e.currentTarget.dataset.addBasic);if(!actor)return;
+   const types=CONFIG.DND5E.facilities.types.basic.subtypes??{};
+   const options=Object.entries(types).map(([key,value])=>`<option value="${escape(key)}">${escape(game.i18n.localize(value))}</option>`).join("");
+   const value=await foundry.applications.api.DialogV2.wait({window:{title:tr("New basic facility")},content:`<label>${tr("Name")}<input name="name" required maxlength="120"></label><label>${tr("Basic facilities")}<select name="subtype">${options}</select></label>`,buttons:[{action:"save",label:tr("Save"),default:true,callback:(event,button)=>({name:button.form.elements.name.value.trim(),subtype:button.form.elements.subtype.value})},{action:"cancel",label:tr("Cancel")}],rejectClose:false});
+   if(!value?.name||!linked(actor.id))return;
+   await actor.createEmbeddedDocuments("Item",[{name:value.name,type:"facility",system:{type:{value:"basic",subtype:value.subtype},size:"cramped",building:{built:false,size:"cramped"}}}]);
+  }));
+  for(const zone of root.querySelectorAll("[data-facility-drop]")){
+   zone.addEventListener("dragover",e=>e.preventDefault());
+   zone.addEventListener("drop",e=>{e.preventDefault();e.stopPropagation();run(async()=>{
+    const actor=linked(zone.dataset.facilityDrop);if(!actor)return;
+    const data=TextEditor.getDragEventData(e);if(data.type!=="Item")return;
+    const item=await Item.implementation.fromDropData(data);if(item?.type!=="facility"||item.parent||!readable(item)||!linked(actor.id))throw Error("Invalid facility");
+    if(item.system.type.value==="special"){const owner=summarizeOwner(actor);if(owner.special>=owner.slots||owner.level<item.system.level)throw Error("Facility requirement");}
+    const source=item.toObject();delete source._id;delete source.folder;delete source.ownership;source.system.hirelings.value=[];source.system.defenders.value=[];source.system.progress={value:0,max:null,order:""};
+    await actor.createEmbeddedDocuments("Item",[source]);
+   });});
+  }
+  on("[data-order]",e=>run(async()=>{const d=e.currentTarget.dataset,actor=linked(d.actor),item=actor?.items.get(d.item),activity=item?.system.activities.get(d.order);if(item?.type!=="facility"||activity?.type!=="order"||!activity.canUse||item.system.progress.max)return;await activity.use();}));
   on("[data-scene]",e=>{const scene=game.scenes.get(e.currentTarget.dataset.scene);if(scene&&(gm()||scene.visible))scene.view();});
   const form=root.querySelector("[data-editor]");
   form?.addEventListener("submit",async e=>{

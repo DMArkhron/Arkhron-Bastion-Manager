@@ -1,5 +1,8 @@
 export const LANGUAGES={"en":"English","pt-BR":"Português (Brasil)","es":"Español","ru":"Русский","de":"Deutsch","fr":"Français","it":"Italiano"};
 const rows=[
+["New basic facility","Nova instalação básica","Nueva instalación básica","Новое обычное сооружение","Neue Grundeinrichtung","Nouvelle installation de base","Nuova struttura di base"],
+["Drop a facility item here","Arraste uma instalação aqui","Arrastra una instalación aquí","Перетащите сооружение сюда","Einrichtung hierher ziehen","Déposez une installation ici","Trascina qui una struttura"],
+["Action unavailable.","Ação indisponível.","Acción no disponible.","Действие недоступно.","Aktion nicht verfügbar.","Action indisponible.","Azione non disponibile."],
 ["Bastion Manager","Gerenciador de Bastiões","Gestor de Bastiones","Управление бастионами","Bastionsverwaltung","Gestion des bastions","Gestione bastioni"],
 ["Bastions","Bastiões","Bastiones","Бастионы","Bastionen","Bastions","Bastioni"],
 ["New bastion","Novo bastião","Nuevo bastión","Новый бастион","Neue Bastion","Nouveau bastion","Nuovo bastione"],
