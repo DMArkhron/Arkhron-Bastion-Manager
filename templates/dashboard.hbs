@@ -1,0 +1,52 @@
+<div class="abm-dashboard">
+  <aside class="abm-sidebar">
+    <h3><i class="fa-solid fa-chess-rook"></i> {{abmT "Bastions"}}</h3>
+    {{#if gm}}<button type="button" class="abm-primary" data-new><i class="fa-solid fa-plus"></i> {{abmT "New bastion"}}</button>{{/if}}
+    <div class="abm-bastion-list">
+      {{#each bastions}}<button type="button" data-bastion="{{id}}" class="abm-bastion {{#if active}}active{{/if}}">{{#if cover}}<img src="{{cover}}" alt="">{{else}}<i class="fa-solid fa-chess-rook"></i>{{/if}}<span>{{name}}</span></button>{{/each}}
+    </div>
+  </aside>
+  <main class="abm-main">
+    {{#if editing}}
+    <form class="abm-editor" data-editor>
+      <header class="abm-section-heading"><i class="fa-solid fa-pen-to-square"></i><h2>{{editTitle}}</h2></header>
+      <label>{{abmT "Name"}}<input type="text" name="name" value="{{edit.name}}" maxlength="120" required></label>
+      <label>{{abmT "Description"}}<textarea name="description" rows="4" maxlength="4000">{{edit.description}}</textarea></label>
+      <label>{{abmT "Cover image"}}<input type="text" name="cover" value="{{edit.cover}}" maxlength="500" placeholder="worlds/..."></label>
+      <label>{{abmT "Linked scene"}}<select name="sceneId"><option value="">{{abmT "No scene"}}</option>{{#each scenes}}<option value="{{id}}" {{#if selected}}selected{{/if}}>{{name}}</option>{{/each}}</select></label>
+      <h3>{{abmT "Owners"}}</h3><p>{{abmT "Link characters to read their existing facilities."}}</p>
+      <div class="abm-owner-picker">{{#each characters}}<label><img src="{{img}}" alt=""><span>{{name}}</span><input type="checkbox" name="owners" value="{{id}}" {{#if checked}}checked{{/if}}></label>{{/each}}</div>
+      <footer><button type="button" data-cancel>{{abmT "Cancel"}}</button><button type="submit" class="abm-primary"><i class="fa-solid fa-floppy-disk"></i> {{abmT "Save"}}</button></footer>
+    </form>
+    {{else if hasBastion}}
+    <header class="abm-hero">{{#if selected.cover}}<img src="{{selected.cover}}" alt="">{{/if}}<div class="abm-hero-copy"><i class="fa-solid fa-chess-rook"></i><div><small>{{abmT "Bastions"}}</small><h2>{{selected.name}}</h2></div>{{#if gm}}<button type="button" data-edit><i class="fa-solid fa-pen"></i> {{abmT "Edit bastion"}}</button>{{/if}}</div></header>
+    <nav class="abm-tabs">{{#each tabs}}<button type="button" data-tab="{{id}}" class="{{#if active}}active{{/if}}"><i class="fa-solid {{icon}}"></i> {{label}}</button>{{/each}}</nav>
+    <div class="abm-content">
+      {{#if overview}}
+      {{#if selected.description}}<p class="abm-description">{{selected.description}}</p>{{/if}}
+      <div class="abm-stats">
+        <article><i class="fa-solid fa-house"></i><strong>{{counts.basic}}</strong><small>{{abmT "Basic facilities"}}</small></article>
+        <article><i class="fa-solid fa-star"></i><strong>{{counts.special}}</strong><small>{{abmT "Special facilities"}}</small></article>
+        <article><i class="fa-solid fa-people-group"></i><strong>{{counts.hirelings}}</strong><small>{{abmT "Hirelings"}}</small></article>
+        <article><i class="fa-solid fa-shield"></i><strong>{{counts.defenders}}</strong><small>{{abmT "Defenders"}}</small></article>
+      </div>
+      <h3>{{abmT "Owners"}}</h3><div class="abm-owner-grid">{{#each owners}}<article class="abm-owner"><img src="{{img}}" alt=""><div><strong>{{name}}</strong><small>{{abmT "Level"}} {{level}}</small><small>{{abmT "Special facilities"}}: {{special}} / {{slots}}</small></div><button type="button" data-owner="{{id}}" title="{{abmT "Native character sheet"}}"><i class="fa-solid fa-address-card"></i></button></article>{{/each}}</div>
+      <p class="abm-muted">{{abmT "Owner-only facilities are shown according to Foundry permissions."}}</p>
+      {{/if}}
+      {{#if facilitiesTab}}
+      {{#each owners}}<section class="abm-owner-facilities"><h3>{{name}} <small>{{special}} / {{slots}}</small></h3><div class="abm-facility-grid">
+      {{#each facilities}}<article class="abm-facility"><img src="{{img}}" alt=""><div><strong>{{name}}</strong><small>{{typeLabel}} · {{sizeLabel}}</small><span class="abm-status {{statusClass}}">{{status}}</span><small>{{orderLabel}}</small>{{#if progress}}<div class="abm-progress"><span style="width:{{progress.pct}}%"></span></div><small>{{progress.value}} / {{progress.max}}</small>{{/if}}</div><button type="button" data-facility="{{id}}" data-actor="{{ownerId}}" title="{{abmT "Open facility"}}"><i class="fa-solid fa-arrow-up-right-from-square"></i></button></article>
+      {{else}}<p class="abm-muted">{{abmT "No facilities"}}</p>{{/each}}</div><button type="button" data-owner="{{id}}"><i class="fa-solid fa-address-card"></i> {{abmT "Native character sheet"}}</button></section>{{/each}}
+      <p class="abm-muted">{{abmT "Add facilities on the native D&D5e character sheet."}}</p>
+      {{/if}}
+      {{#if inhabitants}}
+      <div class="abm-stats"><article><i class="fa-solid fa-people-group"></i><strong>{{counts.hirelings}}</strong><small>{{abmT "Hirelings"}}</small></article><article><i class="fa-solid fa-shield"></i><strong>{{counts.defenders}}</strong><small>{{abmT "Defenders"}}</small></article></div>
+      {{#each facilities}}<article class="abm-inhabitant"><strong>{{name}}</strong><span>{{abmT "Hirelings"}} {{hirelings}} / {{hirelingMax}}</span><span>{{abmT "Defenders"}} {{defenders}} / {{defenderMax}}</span></article>{{/each}}
+      {{/if}}
+      {{#if mapTab}}
+      {{#if scene}}<article class="abm-map">{{#if scene.img}}<img src="{{scene.img}}" alt="">{{/if}}<h3>{{scene.name}}</h3><button type="button" class="abm-primary" data-scene="{{scene.id}}"><i class="fa-solid fa-map"></i> {{abmT "Open scene"}}</button></article>{{else}}<div class="abm-empty"><i class="fa-solid fa-map"></i><h3>{{abmT "No scene"}}</h3></div>{{/if}}
+      {{/if}}
+    </div>
+    {{else}}<div class="abm-empty"><i class="fa-solid fa-chess-rook"></i><h2>{{abmT "No bastions available"}}</h2><p>{{abmT "Create a bastion or ask your GM for access."}}</p>{{#if gm}}<button type="button" class="abm-primary" data-new>{{abmT "New bastion"}}</button>{{/if}}</div>{{/if}}
+  </main>
+</div>

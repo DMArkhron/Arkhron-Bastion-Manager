@@ -1,0 +1,42 @@
+export const LANGUAGES={"en":"English","pt-BR":"Português (Brasil)","es":"Español","ru":"Русский","de":"Deutsch","fr":"Français","it":"Italiano"};
+const rows=[
+["Bastion Manager","Gerenciador de Bastiões","Gestor de Bastiones","Управление бастионами","Bastionsverwaltung","Gestion des bastions","Gestione bastioni"],
+["Bastions","Bastiões","Bastiones","Бастионы","Bastionen","Bastions","Bastioni"],
+["New bastion","Novo bastião","Nuevo bastión","Новый бастион","Neue Bastion","Nouveau bastion","Nuovo bastione"],
+["Edit bastion","Editar bastião","Editar bastión","Изменить бастион","Bastion bearbeiten","Modifier le bastion","Modifica bastione"],
+["Overview","Visão geral","Resumen","Обзор","Übersicht","Vue d’ensemble","Panoramica"],
+["Facilities","Instalações","Instalaciones","Сооружения","Einrichtungen","Installations","Strutture"],
+["Inhabitants","Habitantes","Habitantes","Обитатели","Bewohner","Habitants","Abitanti"],
+["Map","Mapa","Mapa","Карта","Karte","Carte","Mappa"],
+["Owners","Proprietários","Propietarios","Владельцы","Eigentümer","Propriétaires","Proprietari"],
+["Name","Nome","Nombre","Название","Name","Nom","Nome"],
+["Description","Descrição","Descripción","Описание","Beschreibung","Description","Descrizione"],
+["Cover image","Imagem de capa","Imagen de portada","Обложка","Titelbild","Image de couverture","Immagine di copertina"],
+["Linked scene","Cena vinculada","Escena vinculada","Связанная сцена","Verknüpfte Szene","Scène associée","Scena collegata"],
+["No scene","Sem cena","Sin escena","Без сцены","Keine Szene","Aucune scène","Nessuna scena"],
+["Save","Salvar","Guardar","Сохранить","Speichern","Enregistrer","Salva"],
+["Cancel","Cancelar","Cancelar","Отмена","Abbrechen","Annuler","Annulla"],
+["No bastions available","Nenhum bastião disponível","No hay bastiones","Нет бастионов","Keine Bastionen","Aucun bastion","Nessun bastione"],
+["Create a bastion or ask your GM for access.","Crie um bastião ou peça acesso ao mestre.","Crea un bastión o solicita acceso al DJ.","Создайте бастион или попросите доступ у ведущего.","Erstelle eine Bastion oder bitte die SL um Zugriff.","Créez un bastion ou demandez l’accès au MJ.","Crea un bastione o chiedi accesso al GM."],
+["Level","Nível","Nivel","Уровень","Stufe","Niveau","Livello"],
+["Basic facilities","Instalações básicas","Instalaciones básicas","Обычные сооружения","Grundausstattung","Installations de base","Strutture di base"],
+["Special facilities","Instalações especiais","Instalaciones especiales","Особые сооружения","Besondere Einrichtungen","Installations spéciales","Strutture speciali"],
+["Hirelings","Funcionários","Empleados","Наёмники","Gefolgsleute","Employés","Dipendenti"],
+["Defenders","Defensores","Defensores","Защитники","Verteidiger","Défenseurs","Difensori"],
+["Native character sheet","Ficha nativa do personagem","Ficha nativa del personaje","Лист персонажа","Charakterbogen","Fiche native","Scheda nativa"],
+["Open facility","Abrir instalação","Abrir instalación","Открыть сооружение","Einrichtung öffnen","Ouvrir l’installation","Apri struttura"],
+["Under construction","Em construção","En construcción","Строится","Im Bau","En construction","In costruzione"],
+["Operational","Operacional","Operativa","Работает","Betriebsbereit","Opérationnelle","Operativa"],
+["Disabled","Desativada","Desactivada","Отключена","Deaktiviert","Désactivée","Disattivata"],
+["No facilities","Nenhuma instalação","Sin instalaciones","Нет сооружений","Keine Einrichtungen","Aucune installation","Nessuna struttura"],
+["Add facilities on the native D&D5e character sheet.","Adicione instalações pela ficha nativa de D&D5e.","Añade instalaciones en la ficha nativa de D&D5e.","Добавьте сооружения в листе D&D5e.","Füge Einrichtungen im D&D5e-Charakterbogen hinzu.","Ajoutez les installations sur la fiche D&D5e.","Aggiungi strutture dalla scheda D&D5e."],
+["Open scene","Abrir cena","Abrir escena","Открыть сцену","Szene öffnen","Ouvrir la scène","Apri scena"],
+["Link characters to read their existing facilities.","Vincule personagens para consultar suas instalações existentes.","Vincula personajes para consultar sus instalaciones.","Свяжите персонажей для просмотра сооружений.","Verknüpfe Charaktere, um ihre Einrichtungen anzuzeigen.","Associez des personnages pour consulter leurs installations.","Collega personaggi per vedere le strutture."],
+["Bastion saved.","Bastião salvo.","Bastión guardado.","Бастион сохранён.","Bastion gespeichert.","Bastion enregistré.","Bastione salvato."],
+["Could not save the bastion.","Não foi possível salvar o bastião.","No se pudo guardar el bastión.","Не удалось сохранить бастион.","Bastion konnte nicht gespeichert werden.","Impossible d’enregistrer le bastion.","Impossibile salvare il bastione."],
+["Select at least one owner and enter a name.","Selecione ao menos um proprietário e informe um nome.","Selecciona al menos un propietario y un nombre.","Выберите владельца и введите название.","Wähle mindestens einen Eigentümer und gib einen Namen ein.","Sélectionnez un propriétaire et un nom.","Seleziona almeno un proprietario e un nome."],
+["Owner-only facilities are shown according to Foundry permissions.","As instalações são exibidas conforme as permissões do Foundry.","Las instalaciones se muestran según los permisos de Foundry.","Сооружения показаны согласно правам доступа Foundry.","Einrichtungen werden gemäß Foundry-Berechtigungen angezeigt.","Les installations suivent les permissions Foundry.","Le strutture rispettano i permessi di Foundry."]
+];
+const dict=new Map(rows.map(r=>[r[0],r]));
+export function t(key,lang="en"){const i=Object.keys(LANGUAGES).indexOf(lang);return dict.get(key)?.[Math.max(0,i)]??key;}
+export const keys=Object.freeze([...dict.keys()]);
