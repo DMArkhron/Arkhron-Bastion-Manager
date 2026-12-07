@@ -23,6 +23,12 @@ Enable Arkhron Hub and Bastion Manager in a D&D5e world. Open the Hub, click Bas
 - Special facilities are limited by the native character level and facility slots.
 - Issue available native orders, including construction and enlargement, directly from the facility card. The system handles its normal dialogs, payments and progress. The module does not advance time or reproduce paid DMG content.
 
+### 0.3.0 — Inhabitants
+
+- Assign existing world NPC actors to native hireling and defender slots. Owners may manage accessible NPCs; GMs can assign any world NPC.
+- Track additional residents separately at bastion level, managed by the GM. Open accessible NPC sheets and remove assignments without deleting actors.
+- Existing NPC ownership is unchanged; private actor details are not displayed to users lacking permission. Facility capacities and native UUID arrays are preserved.
+
 ## Development
 
 `node --test tests/*.test.mjs`

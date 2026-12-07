@@ -1,5 +1,12 @@
 export const LANGUAGES={"en":"English","pt-BR":"Português (Brasil)","es":"Español","ru":"Русский","de":"Deutsch","fr":"Français","it":"Italiano"};
 const rows=[
+["Residents","Residentes","Residentes","Жители","Bewohner","Résidents","Residenti"],
+["Assign NPC","Vincular NPC","Asignar PNJ","Назначить НИП","NSC zuweisen","Affecter un PNJ","Assegna PNG"],
+["No eligible NPCs.","Nenhum NPC disponível.","No hay PNJ disponibles.","Нет доступных НИП.","Keine verfügbaren NSC.","Aucun PNJ disponible.","Nessun PNG disponibile."],
+["Private or missing actor","Ator privado ou ausente","Actor privado o ausente","Закрытый или удалённый актёр","Privater oder fehlender Akteur","Acteur privé ou absent","Attore privato o mancante"],
+["Open NPC","Abrir NPC","Abrir PNJ","Открыть НИП","NSC öffnen","Ouvrir le PNJ","Apri PNG"],
+["Remove assignment","Remover vínculo","Quitar asignación","Удалить назначение","Zuweisung entfernen","Retirer l’affectation","Rimuovi assegnazione"],
+["No assignments","Nenhum vínculo","Sin asignaciones","Нет назначений","Keine Zuweisungen","Aucune affectation","Nessuna assegnazione"],
 ["New basic facility","Nova instalação básica","Nueva instalación básica","Новое обычное сооружение","Neue Grundeinrichtung","Nouvelle installation de base","Nuova struttura di base"],
 ["Drop a facility item here","Arraste uma instalação aqui","Arrastra una instalación aquí","Перетащите сооружение сюда","Einrichtung hierher ziehen","Déposez une installation ici","Trascina qui una struttura"],
 ["Action unavailable.","Ação indisponível.","Acción no disponible.","Действие недоступно.","Aktion nicht verfügbar.","Action indisponible.","Azione non disponibile."],

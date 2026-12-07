@@ -1,8 +1,13 @@
 import {test} from "node:test";
 import assert from "node:assert/strict";
-import {normalizeBastion,specialSlots,facilitySummary,summarizeOwner,ownershipFor,ownershipPatch} from "../scripts/model.mjs";
+import {normalizeBastion,specialSlots,facilitySummary,summarizeOwner,ownershipFor,ownershipPatch,rosterChange} from "../scripts/model.mjs";
 test("bastion data deduplicates owners and validates document IDs",()=>{
- const id="abcdefghijklmnop";assert.deepEqual(normalizeBastion({name:"  Keep ",owners:[id,id,"bad"],sceneId:"bad"}),{name:"Keep",description:"",cover:"",owners:[id],sceneId:""});
+ const id="abcdefghijklmnop";assert.deepEqual(normalizeBastion({name:"  Keep ",owners:[id,id,"bad"],sceneId:"bad"}),{name:"Keep",description:"",cover:"",owners:[id],residents:[],sceneId:""});
+});
+test("staff assignments enforce capacity and uniqueness and preserve existing native UUIDs",()=>{
+ const a="Actor.abcdefghijklmnop",b="Actor.1234567890123456",c="Compendium.foo.bar.Actor.abcdefghijklmnop";
+ assert.deepEqual(rosterChange([c],a,2),[c,a]);assert.equal(rosterChange([a],a,2),null);assert.equal(rosterChange([a],b,1),null);assert.equal(rosterChange([],b,0),null);assert.equal(rosterChange([],"bad",2),null);assert.deepEqual(rosterChange([a,c],c,0,true),[a]);
+ assert.deepEqual(normalizeBastion({residents:[a,a,"bad",b]}).residents,[a,b]);
 });
 test("native special facility capacity follows D&D 2024 levels",()=>{
  assert.deepEqual([1,5,8,9,13,17,20].map(specialSlots),[0,2,2,4,5,6,6]);

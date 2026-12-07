@@ -1,5 +1,5 @@
 import {LANGUAGES,t} from "./i18n.mjs";
-import {normalizeBastion,summarizeOwner,ownershipFor,ownershipPatch} from "./model.mjs";
+import {normalizeBastion,summarizeOwner,ownershipFor,ownershipPatch,rosterChange} from "./model.mjs";
 const ID="arkhron-bastion-manager";
 const tr=key=>t(key,game.settings.get(ID,"language"));
 const {ApplicationV2,HandlebarsApplicationMixin}=foundry.applications.api;
@@ -15,6 +15,13 @@ const escape=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">"
 const ownership=owners=>ownershipFor(allOwners(owners),Array.from(game.users),canOwn);
 const label=(namespace,key)=>{if(!key)return "—";const k=namespace+key;return game.i18n.has(k)?game.i18n.localize(k):key;};
 let app=null;
+async function rosterEntries(ids=[]){return Promise.all(ids.map(async uuid=>{let actor;try{actor=await fromUuid(uuid);}catch{}const visible=actor&&readable(actor);return {uuid,name:visible?actor.name:tr("Private or missing actor"),img:visible?actor.img:null,visible};}));}
+async function pickNPC(excluded=[]){
+ const actors=game.actors.filter(a=>a.type==="npc"&&readable(a)&&!excluded.includes(a.uuid)).sort((a,b)=>a.name.localeCompare(b.name));
+ if(!actors.length){ui.notifications.warn(tr("No eligible NPCs."));return null;}
+ const options=actors.map(a=>`<option value="${escape(a.uuid)}">${escape(a.name)}</option>`).join("");
+ return foundry.applications.api.DialogV2.wait({window:{title:tr("Assign NPC")},content:`<label>${tr("Assign NPC")}<select name="npc">${options}</select></label>`,buttons:[{action:"save",label:tr("Save"),default:true,callback:(event,button)=>button.form.elements.npc.value},{action:"cancel",label:tr("Cancel"),callback:()=>null}],rejectClose:false});
+}
 function nativeFacility(owner,facility){
  const actor=game.actors.get(owner.id),item=actor?.items.get(facility.id);
  const actions=Array.from(item?.system.activities??[]).filter(a=>a.type==="order").map(a=>({id:a.id,name:a.name,enabled:!!a.canUse&&!facility.progress}));
@@ -51,13 +58,15 @@ class BastionDashboard extends Base{
   const meta=doc?metadata(doc):null,owners=meta?allOwners(meta.owners).filter(readable).map(summarizeOwner):[];
   for(const owner of owners){owner.editable=!!game.actors.get(owner.id)?.isOwner;owner.facilities=owner.facilities.map(f=>nativeFacility(owner,f));}
   const facilities=owners.flatMap(o=>o.facilities),scene=meta?.sceneId?game.scenes.get(meta.sceneId):null;
+  if(this.activeTab==="inhabitants")for(const facility of facilities){const item=game.actors.get(facility.ownerId)?.items.get(facility.id);facility.staff=await Promise.all(["hirelings","defenders"].map(async key=>({key,label:tr(key==="hirelings"?"Hirelings":"Defenders"),entries:await rosterEntries(item?.system[key]?.value??[]),max:Number(item?.system[key]?.max)||0,canAdd:facility.editable&&Number(item?.system[key]?.max)>(item?.system[key]?.value?.length??0)})));}
+  const residents=this.activeTab==="inhabitants"?await rosterEntries(meta?.residents??[]):[];
   const sceneVisible=scene&&(gm()||scene.visible);
   const editDoc=this.editing==="new"?null:doc,edit=editDoc?metadata(editDoc):normalizeBastion({});
   return {gm:gm(),editing:!!this.editing,hasBastion:!!doc,selected:doc?{...meta,id:doc.id,name:doc.name}:null,
     bastions:docs.map(d=>({id:d.id,name:d.name,active:d.id===doc?.id,cover:metadata(d)?.cover})),
     tabs:[["overview","Overview","fa-house"],["facilities","Facilities","fa-hammer"],["inhabitants","Inhabitants","fa-people-group"],["map","Map","fa-map"]].map(([id,label,icon])=>({id,label:tr(label),icon,active:id===this.activeTab})),
     overview:this.activeTab==="overview",facilitiesTab:this.activeTab==="facilities",inhabitants:this.activeTab==="inhabitants",mapTab:this.activeTab==="map",
-    owners,facilities,counts:{basic:owners.reduce((n,o)=>n+o.basic,0),special:owners.reduce((n,o)=>n+o.special,0),hirelings:owners.reduce((n,o)=>n+o.hirelings,0),defenders:owners.reduce((n,o)=>n+o.defenders,0)},
+    owners,facilities,residents,counts:{basic:owners.reduce((n,o)=>n+o.basic,0),special:owners.reduce((n,o)=>n+o.special,0),hirelings:owners.reduce((n,o)=>n+o.hirelings,0),defenders:owners.reduce((n,o)=>n+o.defenders,0)},
     scene:sceneVisible?{id:scene.id,name:scene.name,img:scene.background?.src}:null,
     edit,editTitle:tr(editDoc?"Edit bastion":"New bastion"),characters:gm()?game.actors.filter(a=>a.type==="character").sort((a,b)=>a.name.localeCompare(b.name)).map(a=>({id:a.id,name:a.name,img:a.img,checked:edit.owners.includes(a.id)})):[],
     scenes:gm()?game.scenes.map(s=>({id:s.id,name:s.name,selected:s.id===edit.sceneId})):[]};
@@ -94,12 +103,25 @@ class BastionDashboard extends Base{
    });});
   }
   on("[data-order]",e=>run(async()=>{const d=e.currentTarget.dataset,actor=linked(d.actor),item=actor?.items.get(d.item),activity=item?.system.activities.get(d.order);if(item?.type!=="facility"||activity?.type!=="order"||!activity.canUse||item.system.progress.max)return;await activity.use();}));
+  on("[data-staff]",e=>run(async()=>{
+   const d=e.currentTarget.dataset;if(!["hirelings","defenders"].includes(d.staff))return;
+   const actor=linked(d.actor),item=actor?.items.get(d.item);if(item?.type!=="facility")return;
+   const remove=d.remove==="true",uuid=remove?d.uuid:await pickNPC(item.system[d.staff].value);if(!uuid||!linked(actor.id))return;
+   if(!remove){const npc=await fromUuid(uuid);if(npc?.type!=="npc"||!readable(npc))return;}
+   const current=item.system[d.staff],next=rosterChange(current.value,uuid,current.max,remove);if(!next)throw Error("Capacity or duplicate");await item.update({[`system.${d.staff}.value`]:next});
+  }));
+  on("[data-resident]",e=>run(async()=>{
+   if(!gm())return;const doc=game.journal.get(this.selectedId);if(!doc||!allowed(doc))return;
+   const d=e.currentTarget.dataset,remove=d.resident==="remove",uuid=remove?d.uuid:await pickNPC(metadata(doc).residents??[]);if(!uuid)return;
+   const current=metadata(doc).residents??[],next=rosterChange(current,uuid,1000,remove);if(next)await doc.setFlag(ID,"bastion.residents",next);
+  }));
+  on("[data-npc]",e=>run(async()=>{const npc=await fromUuid(e.currentTarget.dataset.npc);if(npc&&readable(npc))npc.sheet.render({force:true});}));
   on("[data-scene]",e=>{const scene=game.scenes.get(e.currentTarget.dataset.scene);if(scene&&(gm()||scene.visible))scene.view();});
   const form=root.querySelector("[data-editor]");
   form?.addEventListener("submit",async e=>{
    e.preventDefault();if(!gm()||!form.reportValidity())return;
    const button=form.querySelector("[type=submit]");button.disabled=true;
-   try{const raw=new FormData(form);const target=this.editing==="new"?null:game.journal.get(this.selectedId);const saved=await saveBastion(target,{name:raw.get("name"),description:raw.get("description"),cover:raw.get("cover"),sceneId:raw.get("sceneId"),owners:raw.getAll("owners")});
+   try{const raw=new FormData(form);const target=this.editing==="new"?null:game.journal.get(this.selectedId);const saved=await saveBastion(target,{name:raw.get("name"),description:raw.get("description"),cover:raw.get("cover"),sceneId:raw.get("sceneId"),owners:raw.getAll("owners"),residents:target?metadata(target).residents:[]});
     if(saved){this.selectedId=saved.id;this.editing=false;this.activeTab="overview";ui.notifications.info(tr("Bastion saved."));this.render();}
    }catch(err){console.error(ID,err);ui.notifications.error(tr("Could not save the bastion."));}finally{button.disabled=false;}
   });
