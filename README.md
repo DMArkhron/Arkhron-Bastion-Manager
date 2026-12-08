@@ -20,6 +20,10 @@ Paste the branch manifest into Foundry's **Add-on Modules → Install Module**. 
 
 Each Journal stores one establishment. It starts private. Its **Visible to players** option shares the property, including its plan, people, stock, ledger and events. The active GM manages changes. Read access does not grant editing access. Actor sheets and Foundry scenes follow their own permissions.
 
+## Walrock construction rules
+
+From the plan toolbar, choose **Import Walrock JSON** and select your copy of *Fortresses, Temples, & Strongholds* by Walrock Homebrew. **Construction catalog** then offers the structures and expansion variants. Catalog GP costs use the same numeric amount in the establishment's currency. Construction reserves room points when started. An expansion requires an operational structure, and unique expansions are limited to one per structure. Included rooms open with the main structure and use zero room points. Technology and other narrative prerequisites are confirmed by the GM. Upkeep and 30-day income are shown for reference, with the existing configurable income settings available for actual payments. The module distributes the importer without bundling the source book.
+
 ## Hotel Tales bridge
 
 Install and enable your copy of **Hotel Tales — VTT Edition** (module ID `hotel-tales`, backup version 1.0.0). Use the Hotel Tales tab in Establishment Manager.

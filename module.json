@@ -2,7 +2,7 @@
   "id": "arkhron-establishment-manager",
   "title": "Arkhron — Establishment Manager",
   "description": "Run inns, workshops, farms and villages in any game system. Connect optional Hotel Tales rooms, guests and time to your establishment.",
-  "version": "0.5.0",
+  "version": "0.5.1",
   "authors": [{ "name": "DM Arkhron" }],
   "compatibility": { "minimum": "14", "maximum": "14" },
   "relationships": {
@@ -17,7 +17,7 @@
   "styles": ["styles/establishment.css"],
   "url": "https://github.com/DMArkhron/Arkhron-Bastion-Manager/tree/hotel-tales-establishments",
   "manifest": "https://raw.githubusercontent.com/DMArkhron/Arkhron-Bastion-Manager/hotel-tales-establishments/module.json",
-  "download": "https://raw.githubusercontent.com/DMArkhron/Arkhron-Bastion-Manager/hotel-tales-establishments/dist/arkhron-establishment-manager-v0.5.0.zip",
+  "download": "https://raw.githubusercontent.com/DMArkhron/Arkhron-Bastion-Manager/hotel-tales-establishments/dist/arkhron-establishment-manager-v0.5.1.zip",
   "readme": "https://github.com/DMArkhron/Arkhron-Bastion-Manager/tree/hotel-tales-establishments#readme",
   "bugs": "https://github.com/DMArkhron/Arkhron-Bastion-Manager/issues"
 }

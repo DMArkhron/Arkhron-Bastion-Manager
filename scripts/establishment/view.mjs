@@ -39,6 +39,9 @@ export function makeView(state, { t, asset, getActor, scene, hotel, roomId, fixe
     const source = matched ? hotelRooms.get(room.sourceRoom) : null;
     const building = room.status === "building";
     const { x, y, w, h } = room.layout;
+    const rule = room.construction;
+    const reserved = rule?.kind === "structure" ? state.rooms.filter(row => row.construction?.parent === room.id &&
+      !row.archived && row.status !== "planned").reduce((sum, row) => sum + row.construction.points, 0) : null;
     return {
       ...room, icon: ROOM_ICONS[room.type] ?? ROOM_ICONS.other, selected: room.id === roomId,
       position: `--aem-x:${x}%;--aem-y:${y}%;--aem-w:${w}%;--aem-h:${h}%`,
@@ -50,6 +53,8 @@ export function makeView(state, { t, asset, getActor, scene, hotel, roomId, fixe
       onsite: new Set([...staff.map(person => person.hotelGuest || person.id), ...visiting.map(guest => guest.id)]).size,
       visiting: visiting.map(guest => ({ ...guest, portrait: asset(guest.image) })),
       minigames: source?.minigames ?? [],
+      constructionLabel: rule && (reserved == null ? `${rule.points} RP · ${roomName(rule.parent)}` : `${reserved} / ${rule.points} RP`),
+      hasConstruction: Boolean(rule),
       stock: stock.filter(batch => batch.roomId === room.id)
     };
   });

@@ -1,3 +1,5 @@
+import { checkExpansion } from "./construction.mjs";
+
 export const ID = "arkhron-establishment-manager";
 export const PERIODS = ["morning", "afternoon", "evening", "night"];
 export const KINDS = ["inn", "village", "estate", "workshop", "farm", "other"];
@@ -102,7 +104,7 @@ function newRoom(state, data, id) {
     id, name: required(data.name), type: oneOf(data.type, ROOM_TYPES, "other"), archived: false,
     note: clean(data.note, 1000), image: imagePath(data.image), layout: roomLayout(data.layout ?? {}, state.rooms.length),
     sourceRoom: clean(data.sourceRoom), sourceBuilding: clean(data.sourceBuilding), status: open ? "open" : "planned",
-    buildDays: optionalNumber(data.days, 1, 1, 365), cost: optionalNumber(data.cost, 0, 0, LIMIT),
+    buildDays: optionalNumber(data.days, 1, 1, 3650), cost: optionalNumber(data.cost, 0, 0, LIMIT),
     builtAt: null, started: null, income, interval,
     nextIncome: open && income ? state.tick + interval : null
   };
@@ -115,7 +117,7 @@ function updateRoom(state, room, data) {
   room.image = imagePath(data.image);
   room.layout = roomLayout(data.layout ?? room.layout);
   if (room.status === "planned") {
-    room.buildDays = number(data.days, 1, 365);
+    room.buildDays = number(data.days, 1, 3650);
     room.cost = number(data.cost, 0);
   }
   const income = optionalNumber(data.income, room.income, 0, LIMIT);
@@ -135,6 +137,7 @@ function advance(state, amount) {
     if (room.status === "building" && room.builtAt <= target) {
       room.status = "open";
       room.nextIncome = room.income ? room.builtAt + room.interval : null;
+      addIncludedRoom(state, room);
       updates.push({ tick: room.builtAt, type: "built", name: room.name });
     }
     if (room.status === "open" && room.income && room.nextIncome != null && room.nextIncome <= target) {
@@ -165,6 +168,16 @@ function advance(state, amount) {
   state.tick = target;
   record(state, "advanced", "", null, target, amount);
   return updates;
+}
+
+function addIncludedRoom(state, room) {
+  const included = room.construction?.included;
+  if (!included) return;
+  const id = room.id + "-included";
+  if (state.rooms.some(row => row.id === id)) return;
+  const extra = newRoom(state, { name: included.name, status: "open" }, id);
+  extra.construction = { ...included, parent: room.id, points: 0 };
+  state.rooms.push(extra);
 }
 
 export function previewAdvance(current, ticks) {
@@ -212,7 +225,13 @@ export function changeEstablishment(current, command, data, makeId) {
       } else {
         requireRule(state.rooms.length < 120, "capacity");
         const room = newRoom(state, data, makeId());
+        if (data.construction) {
+          room.construction = data.construction;
+          const problem = room.status === "open" && checkExpansion(state, room.construction, room.id);
+          if (problem) throw new RuleError(problem);
+        }
         state.rooms.push(room);
+        if (room.status === "open") addIncludedRoom(state, room);
         record(state, "roomAdded", room.name);
       }
       break;
@@ -226,6 +245,8 @@ export function changeEstablishment(current, command, data, makeId) {
     case "build": {
       const room = get(state.rooms, data.id);
       requireRule(room?.status === "planned" && !room.archived, "notPlanned");
+      const problem = checkExpansion(state, room.construction, room.id);
+      if (problem) throw new RuleError(problem);
       money(state, -room.cost, "buildStarted", room.name);
       room.status = "building";
       room.started = state.tick;
@@ -235,6 +256,7 @@ export function changeEstablishment(current, command, data, makeId) {
     case "archive": {
       const room = get(state.rooms, data.id);
       requireRule(room && !room.archived, "missingRoom");
+      requireRule(!state.rooms.some(row => !row.archived && row.construction?.parent === room.id), "spaceUsed");
       requireRule(room.status !== "building" && !state.people.some(row => row.roomId === room.id) &&
         !state.orders.some(row => row.roomId === room.id) && !state.stock.some(row => row.roomId === room.id) &&
         !state.events.some(row => row.roomId === room.id && ["scheduled", "pending"].includes(row.status)), "spaceUsed");
@@ -246,6 +268,8 @@ export function changeEstablishment(current, command, data, makeId) {
     case "restore": {
       const room = get(state.rooms, data.id);
       requireRule(room?.archived, "missingRoom");
+      const problem = room.status !== "planned" && checkExpansion(state, room.construction, room.id);
+      if (problem) throw new RuleError(problem);
       room.archived = false;
       room.nextIncome = room.status === "open" && room.income ? state.tick + room.interval : null;
       record(state, "restored", room.name);

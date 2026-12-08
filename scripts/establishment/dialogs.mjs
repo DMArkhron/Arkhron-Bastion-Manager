@@ -22,10 +22,11 @@ export function forms(t, Dialog) {
   const rows = list => list.map(entry => [entry.id, entry.name]);
   const grid = (...parts) => `<div class="aem-form-grid">${parts.join("")}</div>`;
   const help = key => `<p class="aem-dialog-help">${t(key)}</p>`;
+  const section = (key, icon, body) => `<section class="aem-form-section"><h3><i class="fa-solid ${icon}" aria-hidden="true"></i> ${t(key)}</h3>${body}</section>`;
 
-  function ask(title, content, { action = "save", width = 470 } = {}) {
+  function ask(title, content, { action = "save", width = 470, profile = false } = {}) {
     return Dialog.wait({
-      classes: ["aem-dialog"], position: { width }, window: { title: t(title) },
+      classes: profile ? ["aem-dialog", "aem-profile"] : ["aem-dialog"], position: { width }, window: { title: t(title) },
       content: `<div class="aem-form">${content}</div>`,
       buttons: [
         { action: "accept", label: t(action), default: true,
@@ -47,26 +48,43 @@ export function forms(t, Dialog) {
   return {
     confirm,
     profile: (place, scenes, shared) => ask(place ? "edit" : "newPlace",
-      grid(input("name", "name", place?.name, 'required maxlength="100"'),
-        select("kind", "kind", options(KINDS), place?.kind ?? "inn")) +
-      area("description", place?.description) +
-      grid(input("currency", "currency", place?.currency, 'maxlength="12"'),
-        place ? select("scene", "sceneId", empty(rows(scenes)), place.sceneId) : numeric("startingCash", "cash", 0)) +
-      (!place ? select("scene", "sceneId", empty(rows(scenes))) : "") +
-      asset("mapImage", "map", place?.map) + check("shared", "shared", shared) +
-      (place ? "" : check("starter", "starter", true)), { width: 580 }),
+      section("identity", "fa-house-flag", grid(input("name", "name", place?.name, 'required maxlength="100"'),
+        select("kind", "kind", options(KINDS), place?.kind ?? "inn"))) +
+      section("setup", "fa-sliders", grid(input("currency", "currency", place?.currency, 'maxlength="12"'),
+        place ? "" : numeric("startingCash", "cash", 0)) +
+        check("shared", "shared", shared) + (place ? "" : check("starter", "starter", true))) +
+      `<details class="aem-form-section" ${place?.description || place?.map || place?.sceneId ? "open" : ""}>
+        <summary><i class="fa-solid fa-map" aria-hidden="true"></i> ${t("presentation")}</summary>${area("description", place?.description)}
+        ${select("scene", "sceneId", empty(rows(scenes)), place?.sceneId)}${asset("mapImage", "map", place?.map)}</details>`,
+      { width: 640, profile: true }),
     room: room => ask(room ? "edit" : "newRoom",
       grid(input("name", "name", room?.name, 'required maxlength="100"'),
         select("kind", "type", options(ROOM_TYPES), room?.type ?? "workshop")) +
       (!room ? check("existing", "existing", false) : "") +
       (room && room.status !== "planned" ? "" :
-        grid(numeric("buildDays", "days", room?.buildDays ?? 3, 1, 365), numeric("buildCost", "cost", room?.cost ?? 0))) +
+        grid(numeric("buildDays", "days", room?.buildDays ?? 3, 1, 3650), numeric("buildCost", "cost", room?.cost ?? 0))) +
       grid(numeric("income", "income", room?.income ?? 0), numeric("interval", "interval", room ? room.interval / 4 : 7, 1, 365)) +
       area("note", room?.note, 1000) + asset("image", "image", room?.image) +
       (room ? `<fieldset><legend>${t("position")}</legend>${grid(
         numeric("X", "x", room.layout.x, 0, 100), numeric("Y", "y", room.layout.y, 0, 100),
         numeric("width", "w", room.layout.w, 8, 100), numeric("height", "h", room.layout.h, 8, 100))}</fieldset>` : ""),
       { width: 590 }),
+    constructionImport: () => ask("constructionImport", help("constructionHelp") +
+      '<input type="file" name="book" accept=".json,application/json" required>', { action: "constructionImport" }),
+    constructionPick: catalog => ask("constructionCatalog",
+      select("room", "rule", catalog.map(rule => [rule.id,
+        `${t(rule.kind === "structure" ? "structure" : "expansion")} · ${rule.name} · ${rule.points} RP · ${rule.cost} GP · ${rule.days} ${t("days")}`])),
+      { width: 680 }),
+    constructionPlan: (rule, bases, currency, bonuses) => ask("constructionCatalog",
+      `<strong>${escape(rule.name)}</strong><p>${rule.cost} ${escape(currency)} · ${rule.days} ${t("days")} · ${rule.points} RP</p>` +
+      (rule.requirement ? `<p>${escape(rule.requirement)}</p>` + check("requirementsMet", "qualified", false) : "") +
+      `<small>${t("constructionUpkeep")} · ${escape(rule.upkeep || "—")} | ${t("constructionIncome")} · ${escape(rule.income || "—")}</small>` +
+      (rule.kind === "expansion" ? select("structure", "parent", rows(bases)) : "") +
+      (rule.kind === "structure" ? check("existing", "existing", false) : "") +
+      (bonuses?.length ? select("includedRoom", "bonus", rows(bonuses)) : "") +
+      input("name", "name", rule.name, 'required maxlength="100"') +
+      select("kind", "type", options(ROOM_TYPES), "other"),
+      { width: 580 }),
     person: (person, rooms, actors, preferredRoom) => ask(person ? "edit" : "hire",
       grid(input("name", "name", person?.name, 'required maxlength="100"'),
         select("role", "role", options(ROLES), person?.role ?? "worker")) +

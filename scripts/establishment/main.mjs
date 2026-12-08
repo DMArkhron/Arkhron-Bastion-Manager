@@ -27,6 +27,7 @@ function attachToHub(controls) {
 }
 
 Hooks.once("init", () => {
+  game.settings.register(ID, "constructionBook", { scope: "world", config: false, type: Array, default: [] });
   game.settings.register(ID, "language", {
     name: "Establishment Manager — Language", hint: Object.values(LANGUAGES).join(" · "),
     scope: "client", config: true, type: String, choices: LANGUAGES, default: "en", requiresReload: true

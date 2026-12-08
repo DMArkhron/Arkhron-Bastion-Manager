@@ -36,6 +36,8 @@
       <div class="aem-toolbar">
         {{#if gm}}
           <button type="button" class="aem-primary" data-aem="room"><i class="fa-solid fa-plus" aria-hidden="true"></i> {{aemT "newRoom"}}</button>
+          {{#if hasConstruction}}<button type="button" data-aem="constructionCatalog"><i class="fa-solid fa-compass-drafting" aria-hidden="true"></i> {{aemT "constructionCatalog"}}</button>{{/if}}
+          <button type="button" data-aem="constructionImport"><i class="fa-solid fa-file-import" aria-hidden="true"></i> {{aemT "constructionImport"}}</button>
           {{#if fixedTime}}
             <button type="button" data-aem="tab" data-id="hotel"><i class="fa-solid fa-clock" aria-hidden="true"></i> {{aemT "hotelClock"}}</button>
           {{else}}
@@ -86,6 +88,12 @@
                 {{#if @root.gm}}<button type="button" class="aem-icon" data-aem="room" data-id="{{id}}" title="{{aemT "edit"}}" aria-label="{{aemT "edit"}}"><i class="fa-solid fa-pen" aria-hidden="true"></i></button>{{/if}}
               </div>
               <span class="aem-status {{status}}">{{statusLabel}}</span>
+              {{#if hasConstruction}}
+                <small><strong>{{constructionLabel}}</strong> · Walrock</small>
+                <small>{{aemT "constructionUpkeep"}} · {{construction.upkeep}}</small>
+                {{#if construction.income}}<small>{{aemT "constructionIncome"}} · {{construction.income}}</small>{{/if}}
+                {{#if construction.requirement}}<p>{{construction.requirement}}</p>{{/if}}
+              {{/if}}
               {{#if note}}<p>{{note}}</p>{{/if}}
               {{#if building}}
                 <progress value="{{pct}}" max="100" aria-label="{{aemT "building"}}"></progress><small>{{aemT "daysLeft"}} · {{remaining}}</small>
