@@ -35,8 +35,8 @@
       {{#if planTab}}
       <div class="aem-toolbar">
         {{#if gm}}
-          <button type="button" class="aem-primary" data-aem="room"><i class="fa-solid fa-plus" aria-hidden="true"></i> {{aemT "newRoom"}}</button>
-          {{#if hasConstruction}}<button type="button" data-aem="constructionCatalog"><i class="fa-solid fa-compass-drafting" aria-hidden="true"></i> {{aemT "constructionCatalog"}}</button>{{/if}}
+          <button type="button" class="aem-primary" data-aem="constructionCatalog"><i class="fa-solid fa-compass-drafting" aria-hidden="true"></i> {{aemT "constructionCatalog"}}</button>
+          <button type="button" data-aem="room"><i class="fa-solid fa-plus" aria-hidden="true"></i> {{aemT "newRoom"}}</button>
           <button type="button" data-aem="constructionImport"><i class="fa-solid fa-file-import" aria-hidden="true"></i> {{aemT "constructionImport"}}</button>
           {{#if fixedTime}}
             <button type="button" data-aem="tab" data-id="hotel"><i class="fa-solid fa-clock" aria-hidden="true"></i> {{aemT "hotelClock"}}</button>
@@ -92,7 +92,8 @@
                 <small><strong>{{constructionLabel}}</strong> · Walrock</small>
                 <small>{{aemT "constructionUpkeep"}} · {{construction.upkeep}}</small>
                 {{#if construction.income}}<small>{{aemT "constructionIncome"}} · {{construction.income}}</small>{{/if}}
-                {{#if construction.requirement}}<p>{{construction.requirement}}</p>{{/if}}
+                {{#if construction.minBasePoints}}<small>{{aemT "walrockMinimum"}} · {{construction.minBasePoints}} RP</small>{{/if}}
+                {{#if constructionRequirement}}<p>{{constructionRequirement}}</p>{{/if}}
               {{/if}}
               {{#if note}}<p>{{note}}</p>{{/if}}
               {{#if building}}

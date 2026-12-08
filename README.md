@@ -22,7 +22,7 @@ Each Journal stores one establishment. It starts private. Its **Visible to playe
 
 ## Walrock construction rules
 
-From the plan toolbar, choose **Import Walrock JSON** and select your copy of *Fortresses, Temples, & Strongholds* by Walrock Homebrew. **Construction catalog** then offers the structures and expansion variants. Catalog GP costs use the same numeric amount in the establishment's currency. Construction reserves room points when started. An expansion requires an operational structure, and unique expansions are limited to one per structure. Included rooms open with the main structure and use zero room points. Technology and other narrative prerequisites are confirmed by the GM. Upkeep and 30-day income are shown for reference, with the existing configurable income settings available for actual payments. The module distributes the importer without bundling the source book.
+Open **Construction catalog** directly from the plan toolbar. The built-in catalog has 63 construction options adapted from *Fortresses, Temples, & Strongholds* by Walrock Homebrew. Existing world imports continue to override matching entries, and the importer remains available for other copies of the data. Catalog GP costs use the same numeric amount in the establishment's currency. Construction reserves room points when started. An expansion requires an operational structure, and unique expansions are limited to one per structure. Included rooms open with the main structure and use zero room points. Technology and other narrative prerequisites are confirmed by the GM. Upkeep and 30-day income are reference values. The package includes the adapted construction data and short requirement summaries.
 
 ## Hotel Tales bridge
 

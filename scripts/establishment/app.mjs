@@ -4,6 +4,7 @@ import { HOTEL_ID, HotelConnection } from "./hotel.mjs";
 import { forms, escape } from "./dialogs.mjs";
 import { makeView } from "./view.mjs";
 import { readConstructionBook } from "./construction.mjs";
+import { constructionCatalog } from "./walrock-catalog.mjs";
 import { stateOf, places, mayRead, mayManage, perform, createPlace, createHotelPlace, copyBastion, legacyPlaces, mayReadActor, readableScene } from "./persistence.mjs";
 
 const { ApplicationV2, HandlebarsApplicationMixin, DialogV2 } = foundry.applications.api;
@@ -72,7 +73,6 @@ export class EstablishmentApp extends Base {
       ...common, ...view, planTab: this.tab === "plan", peopleTab: this.tab === "people",
       stockTab: this.tab === "stock", ledgerTab: this.tab === "ledger", eventsTab: this.tab === "events",
       hotelTab: this.tab === "hotel", repositioning: this.repositioning,
-      hasConstruction: gm && Array.isArray(game.settings.get(ID, "constructionBook")) && game.settings.get(ID, "constructionBook").length > 0,
       tabs: TABS.map(([id, icon]) => ({
         id, icon, label: id === "hotel" ? "Hotel Tales" : t(id), active: id === this.tab,
         count: id === "events" ? view.pendingEvents : 0
@@ -271,7 +271,7 @@ export class EstablishmentApp extends Base {
         return game.settings.set(ID, "constructionBook", catalog);
       }
       case "constructionCatalog": {
-        const catalog = game.settings.get(ID, "constructionBook");
+        const catalog = constructionCatalog(game.settings.get(ID, "constructionBook"));
         const pick = readForm(await dialogs.constructionPick(catalog));
         if (!pick) return;
         const rule = byId(catalog, pick.rule);
@@ -283,7 +283,7 @@ export class EstablishmentApp extends Base {
           (row.key === rule.bonus || (/^any room/.test(rule.bonus) && row.points <= 2))) : [];
         const fields = readForm(await dialogs.constructionPlan(rule, bases, currency, bonuses));
         if (!fields) return;
-        if (rule.requirement && !fields.qualified) throw new RuleError("requirementsMet");
+        if ((rule.requirementKey || rule.requirement) && !fields.qualified) throw new RuleError("requirementsMet");
         const included = byId(bonuses, fields.bonus);
         const written = await commit("room", {
           name: fields.name, type: fields.type, days: rule.days, cost: rule.cost,

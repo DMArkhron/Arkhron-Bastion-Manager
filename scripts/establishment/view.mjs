@@ -55,6 +55,7 @@ export function makeView(state, { t, asset, getActor, scene, hotel, roomId, fixe
       minigames: source?.minigames ?? [],
       constructionLabel: rule && (reserved == null ? `${rule.points} RP · ${roomName(rule.parent)}` : `${reserved} / ${rule.points} RP`),
       hasConstruction: Boolean(rule),
+      constructionRequirement: rule?.requirementKey ? t(rule.requirementKey) : rule?.requirement,
       stock: stock.filter(batch => batch.roomId === room.id)
     };
   });

@@ -2,6 +2,21 @@ import assert from "node:assert/strict";
 import { test } from "node:test";
 import { readConstructionBook } from "../scripts/establishment/construction.mjs";
 import { changeEstablishment, createEstablishment } from "../scripts/establishment/domain.mjs";
+import { constructionCatalog } from "../scripts/establishment/walrock-catalog.mjs";
+
+test("a fresh world has 63 construction plans and existing overrides take precedence", () => {
+  const catalog = constructionCatalog([]);
+  assert.equal(catalog.length, 63);
+  assert.equal(new Set(catalog.map(rule => rule.id)).size, 63);
+  const inn = catalog.find(rule => rule.key === "inn, rural roadside");
+  assert.deepEqual([inn.cost, inn.days, inn.points, inn.bonus], [5000, 60, 2, "lodgings"]);
+  const overridden = constructionCatalog([{ ...inn, cost: 4000 }]);
+  assert.equal(overridden.length, 63);
+  assert.equal(overridden.find(rule => rule.id === inn.id).cost, 4000);
+  const tower = catalog.find(rule => rule.key === "clock tower");
+  assert.equal(tower.minBasePoints, 6);
+  assert.equal(tower.requirementKey, "walrockClockwork");
+});
 
 test("the catalog retains paired variants, special prerequisites and optional upkeep", () => {
   const catalog = readConstructionBook({

@@ -77,7 +77,9 @@ export function forms(t, Dialog) {
       { width: 680 }),
     constructionPlan: (rule, bases, currency, bonuses) => ask("constructionCatalog",
       `<strong>${escape(rule.name)}</strong><p>${rule.cost} ${escape(currency)} · ${rule.days} ${t("days")} · ${rule.points} RP</p>` +
-      (rule.requirement ? `<p>${escape(rule.requirement)}</p>` + check("requirementsMet", "qualified", false) : "") +
+      (rule.minBasePoints ? `<small>${t("walrockMinimum")} · ${rule.minBasePoints} RP</small>` : "") +
+      ((rule.requirementKey || rule.requirement) ?
+        `<p>${escape(rule.requirementKey ? t(rule.requirementKey) : rule.requirement)}</p>` + check("requirementsMet", "qualified", false) : "") +
       `<small>${t("constructionUpkeep")} · ${escape(rule.upkeep || "—")} | ${t("constructionIncome")} · ${escape(rule.income || "—")}</small>` +
       (rule.kind === "expansion" ? select("structure", "parent", rows(bases)) : "") +
       (rule.kind === "structure" ? check("existing", "existing", false) : "") +
