@@ -1,0 +1,270 @@
+<div class="aem-shell" data-doc="{{selected}}">
+  <aside class="aem-places">
+    <h2><i class="fa-solid fa-house-flag" aria-hidden="true"></i> {{aemT "places"}}</h2>
+    {{#if gm}}<button type="button" class="aem-primary" data-aem="newPlace"><i class="fa-solid fa-plus" aria-hidden="true"></i> {{aemT "newPlace"}}</button>{{/if}}
+    {{#if gm}}{{#if hotelActive}}<button type="button" data-aem="hotelNew"><i class="fa-solid fa-bell-concierge" aria-hidden="true"></i> {{aemT "newHotelPlace"}}</button>{{/if}}{{/if}}
+    <nav aria-label="{{aemT "places"}}">
+      {{#each files}}<button type="button" class="aem-place" data-aem="place" data-id="{{id}}" aria-pressed="{{active}}">
+        <strong>{{name}}</strong><small>{{kind}}</small>
+      </button>{{/each}}
+    </nav>
+    {{#if legacy}}<button type="button" data-aem="legacy"><i class="fa-solid fa-file-import" aria-hidden="true"></i> {{aemT "legacy"}}</button>{{/if}}
+  </aside>
+
+  <main class="aem-main">
+    {{#if state}}
+    <header class="aem-header">
+      <div class="aem-location">
+        <span>{{kind}}</span><h1>{{state.name}}</h1>
+        {{#if state.description}}<p>{{state.description}}</p>{{/if}}
+      </div>
+      <div class="aem-metrics">
+        <div><i class="fa-solid fa-sun" aria-hidden="true"></i><div><strong>{{aemT "day"}} {{day}}</strong><small>{{period}}</small></div></div>
+        <button type="button" data-aem="tab" data-id="ledger"><i class="fa-solid fa-coins" aria-hidden="true"></i>
+          <span><strong>{{state.cash}} {{currency}}</strong><small>{{aemT "treasury"}}</small></span>
+        </button>
+        {{#if gm}}<button type="button" class="aem-icon" data-aem="edit" title="{{aemT "edit"}}" aria-label="{{aemT "edit"}}"><i class="fa-solid fa-pen" aria-hidden="true"></i></button>{{/if}}
+      </div>
+    </header>
+    <nav class="aem-tabs" aria-label="{{aemT "title"}}">
+      {{#each tabs}}<button type="button" data-aem="tab" data-id="{{id}}" aria-pressed="{{active}}">
+        <i class="fa-solid {{icon}}" aria-hidden="true"></i> {{label}}{{#if count}} <small>{{count}}</small>{{/if}}
+      </button>{{/each}}
+    </nav>
+    <div class="aem-content">
+      {{#if planTab}}
+      <div class="aem-toolbar">
+        {{#if gm}}
+          <button type="button" class="aem-primary" data-aem="room"><i class="fa-solid fa-plus" aria-hidden="true"></i> {{aemT "newRoom"}}</button>
+          {{#if fixedTime}}
+            <button type="button" data-aem="tab" data-id="hotel"><i class="fa-solid fa-clock" aria-hidden="true"></i> {{aemT "hotelClock"}}</button>
+          {{else}}
+            <button type="button" data-aem="shift"><i class="fa-solid fa-forward-step" aria-hidden="true"></i> {{aemT "shift"}}</button>
+            <button type="button" data-aem="advance"><i class="fa-solid fa-hourglass-half" aria-hidden="true"></i> {{aemT "advance"}}</button>
+          {{/if}}
+          {{#if rooms}}<button type="button" data-aem="moveRoom" aria-pressed="{{repositioning}}"><i class="fa-solid fa-up-down-left-right" aria-hidden="true"></i> {{aemT "moveRoom"}}</button>{{/if}}
+        {{/if}}
+        {{#if scene}}<button type="button" data-aem="openScene"><i class="fa-solid fa-map" aria-hidden="true"></i> {{aemT "openScene"}}</button>{{/if}}
+      </div>
+      <div class="aem-plan">
+        <div class="aem-plan-area">
+          <div class="aem-stage {{#if repositioning}}aem-moving{{/if}} {{#if map}}aem-has-map{{/if}}">
+            {{#if map}}<img class="aem-map-image" src="{{map}}" alt="" draggable="false">{{/if}}
+            {{#each rooms}}
+              <button type="button" class="aem-marker {{status}}" style="{{position}}" title="{{name}} · {{statusLabel}}" aria-pressed="{{selected}}" data-aem="selectRoom" data-id="{{id}}">
+                {{#if image}}<img class="aem-marker-art" src="{{image}}" alt="" loading="lazy" draggable="false">{{/if}}
+                <i class="fa-solid {{icon}}" aria-hidden="true"></i><strong>{{name}}</strong>
+                <span class="aem-marker-meta">
+                  {{#if building}}<span class="aem-timer">{{remaining}} {{aemT "days"}}</span>{{/if}}
+                  {{#if portraits}}<span class="aem-avatar-stack">{{#each portraits}}<img src="{{this}}" alt="" draggable="false">{{/each}}</span>{{/if}}
+                  {{#if onsite}}<small><i class="fa-solid fa-person" aria-hidden="true"></i> {{onsite}}</small>{{/if}}
+                </span>
+              </button>
+            {{else}}
+              <div class="aem-empty"><i class="fa-solid fa-map-location-dot" aria-hidden="true"></i><p>{{aemT "noRooms"}}</p>
+                {{#if gm}}<button type="button" data-aem="tab" data-id="hotel"><i class="fa-solid fa-bell-concierge" aria-hidden="true"></i> Hotel Tales</button>{{/if}}
+              </div>
+            {{/each}}
+          </div>
+          {{#if rooms}}
+            <nav class="aem-room-index" aria-label="{{aemT "rooms"}}">
+              {{#each rooms}}<button type="button" aria-pressed="{{selected}}" data-aem="selectRoom" data-id="{{id}}"><i class="fa-solid {{icon}}" aria-hidden="true"></i> {{name}}</button>{{/each}}
+            </nav>
+          {{/if}}
+          {{#if gm}}{{#if archived}}
+            <details class="aem-panel"><summary>{{aemT "archived"}}</summary>
+              {{#each archived}}<div class="aem-row"><strong>{{name}}</strong><button type="button" data-aem="restore" data-id="{{id}}">{{aemT "restore"}}</button></div>{{/each}}
+            </details>
+          {{/if}}{{/if}}
+        </div>
+        <aside class="aem-inspector">
+          {{#with selectedRoom}}
+            {{#if image}}<img class="aem-room-art" src="{{image}}" alt="" loading="lazy">{{/if}}
+            <div class="aem-inspector-body">
+              <div class="aem-space-heading">
+                <div><small>{{label}}</small><h2>{{name}}</h2></div>
+                {{#if @root.gm}}<button type="button" class="aem-icon" data-aem="room" data-id="{{id}}" title="{{aemT "edit"}}" aria-label="{{aemT "edit"}}"><i class="fa-solid fa-pen" aria-hidden="true"></i></button>{{/if}}
+              </div>
+              <span class="aem-status {{status}}">{{statusLabel}}</span>
+              {{#if note}}<p>{{note}}</p>{{/if}}
+              {{#if building}}
+                <progress value="{{pct}}" max="100" aria-label="{{aemT "building"}}"></progress><small>{{aemT "daysLeft"}} · {{remaining}}</small>
+              {{/if}}
+              {{#if @root.gm}}{{#if planned}}<button type="button" class="aem-primary" data-aem="build" data-id="{{id}}"><i class="fa-solid fa-hammer" aria-hidden="true"></i> {{aemT "build"}}</button>{{/if}}{{/if}}
+              {{#if income}}<p class="aem-economic"><i class="fa-solid fa-coins" aria-hidden="true"></i> {{aemT "income"}} · {{income}} {{@root.currency}}</p>{{/if}}
+
+              <section class="aem-inspector-section">
+                <header><h3>{{aemT "people"}}</h3>{{#if @root.gm}}<button type="button" data-aem="hire" data-id="{{id}}"><i class="fa-solid fa-user-plus" aria-hidden="true"></i> {{aemT "hire"}}</button>{{/if}}</header>
+                {{#each staff}}
+                  <div class="aem-row"><div><strong>{{name}}</strong><small>{{label}}{{#if job}} · {{job}}{{/if}}</small></div>
+                    {{#if @root.gm}}<button type="button" data-aem="person" data-id="{{id}}" class="aem-icon" title="{{aemT "edit"}}" aria-label="{{aemT "edit"}}"><i class="fa-solid fa-pen" aria-hidden="true"></i></button>{{/if}}
+                  </div>
+                {{else}}<small>{{aemT "none"}}</small>{{/each}}
+              </section>
+              <section class="aem-inspector-section">
+                <header><h3>{{aemT "recipes"}}</h3>{{#if @root.gm}}<button type="button" data-aem="recipe" data-id="{{id}}"><i class="fa-solid fa-plus" aria-hidden="true"></i> {{aemT "recipe"}}</button>{{/if}}</header>
+                {{#each recipes}}
+                  <div class="aem-row"><div><strong>{{name}}</strong><small>×{{quantity}} · {{days}} {{aemT "days"}} · {{cost}} {{@root.currency}}</small></div>
+                    {{#if @root.gm}}<div class="aem-card-actions">
+                      <button type="button" data-aem="produce" data-id="{{id}}" {{#unless enabled}}disabled{{/unless}}>{{aemT "produce"}}</button>
+                      <button type="button" data-aem="editRecipe" data-id="{{id}}" class="aem-icon" aria-label="{{aemT "editRecipe"}}" title="{{aemT "editRecipe"}}"><i class="fa-solid fa-pen" aria-hidden="true"></i></button>
+                      <button type="button" data-aem="recipeRemove" data-id="{{id}}" class="aem-icon" aria-label="{{aemT "removeRecipe"}}" title="{{aemT "removeRecipe"}}"><i class="fa-solid fa-xmark" aria-hidden="true"></i></button>
+                    </div>{{/if}}
+                  </div>
+                {{/each}}
+                {{#if @root.gm}}{{#unless available}}<small>{{aemT "requireWorker"}}</small>{{/unless}}{{/if}}
+                {{#each localOrders}}
+                  <div class="aem-order"><strong>{{name}} ×{{quantity}}</strong><small>{{workerName}} · {{remaining}} {{aemT "days"}}</small>
+                    <progress value="{{pct}}" max="100" aria-label="{{aemT "production"}}"></progress>
+                  </div>
+                {{/each}}
+                {{#each stock}}<div class="aem-row"><strong>{{name}} ×{{quantity}}</strong>
+                  {{#if @root.gm}}<button type="button" data-aem="sell" data-id="{{id}}">{{aemT "sell"}}</button>{{/if}}
+                </div>{{/each}}
+              </section>
+              {{#if visiting}}
+                <section class="aem-inspector-section"><h3>{{aemT "hotelGuests"}}</h3>
+                  {{#each visiting}}<div class="aem-row"><strong>{{name}}</strong>
+                    <button type="button" data-aem="talk" data-id="{{id}}" {{#if busy}}disabled{{/if}}>{{aemT "talk"}}</button>
+                  </div>{{/each}}
+                </section>
+              {{/if}}
+              {{#if minigames}}
+                <section class="aem-inspector-section"><h3>{{aemT "hotelActivities"}}</h3>
+                  {{#each minigames}}<button type="button" data-aem="play" data-id="{{id}}" data-room="{{../id}}"><i class="fa-solid fa-dice" aria-hidden="true"></i> {{name}}</button>{{/each}}
+                </section>
+              {{/if}}
+              {{#if @root.gm}}<button type="button" data-aem="archive" data-id="{{id}}"><i class="fa-solid fa-box-archive" aria-hidden="true"></i> {{aemT "archiving"}}</button>{{/if}}
+            </div>
+          {{else}}
+            <div class="aem-empty"><i class="fa-solid fa-door-open" aria-hidden="true"></i><p>{{aemT "selectRoom"}}</p></div>
+          {{/with}}
+        </aside>
+      </div>
+      {{/if}}
+
+      {{#if peopleTab}}
+      <section class="aem-panel">
+        <header><h2>{{aemT "people"}}</h2>{{#if gm}}<button type="button" class="aem-primary" data-aem="hire"><i class="fa-solid fa-user-plus" aria-hidden="true"></i> {{aemT "hire"}}</button>{{/if}}</header>
+        <div class="aem-cards">
+          {{#each people}}<article class="aem-person">
+            <div class="aem-avatar">{{#if portrait}}<img src="{{portrait}}" alt="" loading="lazy">{{else}}<i class="fa-solid fa-user" aria-hidden="true"></i>{{/if}}</div>
+            <div><h3>{{name}}</h3><small>{{label}}{{#if job}} · {{job}}{{/if}}</small>{{#if room}}<small><i class="fa-solid fa-location-dot" aria-hidden="true"></i> {{room}}</small>{{/if}}</div>
+            {{#if busy}}<span class="aem-status building">{{aemT "busy"}}</span>{{/if}}
+            <div class="aem-card-actions">
+              {{#if actorId}}<button type="button" data-aem="openActor" data-id="{{actorId}}">{{aemT "openActor"}}</button>{{/if}}
+              {{#if @root.gm}}<button type="button" data-aem="person" data-id="{{id}}">{{aemT "edit"}}</button><button type="button" data-aem="dismiss" data-id="{{id}}" class="aem-icon" title="{{aemT "dismiss"}}" aria-label="{{aemT "dismiss"}}"><i class="fa-solid fa-user-minus" aria-hidden="true"></i></button>{{/if}}
+            </div>
+          </article>{{else}}<p>{{aemT "noPeople"}}</p>{{/each}}
+        </div>
+      </section>
+      {{/if}}
+
+      {{#if stockTab}}
+      <div class="aem-column-grid">
+        <section class="aem-panel">
+          <header><h2><i class="fa-solid fa-hammer" aria-hidden="true"></i> {{aemT "production"}}</h2><strong>{{inWork}}</strong></header>
+          {{#each rooms}}{{#if building}}<div class="aem-order">
+            <button type="button" data-aem="selectRoom" data-id="{{id}}">{{name}}</button><small>{{statusLabel}} · {{remaining}} {{aemT "days"}}</small>
+            <progress value="{{pct}}" max="100" aria-label="{{name}}"></progress>
+          </div>{{/if}}{{/each}}
+          {{#each orders}}<div class="aem-order"><strong>{{name}} ×{{quantity}}</strong><small>{{room}} · {{workerName}} · {{remaining}} {{aemT "days"}}</small>
+            <progress value="{{pct}}" max="100" aria-label="{{name}}"></progress>
+          </div>{{/each}}
+          {{#unless inWork}}<p>{{aemT "noOrders"}}</p>{{/unless}}
+        </section>
+        <section class="aem-panel">
+          <header><h2><i class="fa-solid fa-boxes-stacked" aria-hidden="true"></i> {{aemT "stock"}}</h2><strong>{{stockUnits}}</strong></header>
+          {{#each stock}}<div class="aem-row"><div><strong>{{name}} ×{{quantity}}</strong><small>{{room}} · {{price}} {{@root.currency}}</small></div>
+            {{#if @root.gm}}<button type="button" data-aem="sell" data-id="{{id}}">{{aemT "sell"}}</button>{{/if}}
+          </div>{{else}}<p>{{aemT "noStock"}}</p>{{/each}}
+        </section>
+      </div>
+      {{/if}}
+
+      {{#if ledgerTab}}
+      <section class="aem-panel">
+        <header><h2>{{aemT "treasury"}} · {{state.cash}} {{currency}}</h2>{{#if gm}}<button type="button" data-aem="fund">{{aemT "fund"}}</button>{{/if}}</header>
+        {{#each ledger}}<div class="aem-row aem-ledger"><small>{{aemT "day"}} {{day}}</small>
+          <div><strong>{{label}}</strong>{{#if name}}<small>{{name}}</small>{{/if}}{{#if quantity}}<small>{{quantity}}</small>{{/if}}</div>
+          <div><strong>{{signed}}</strong><small>{{running}}</small></div>
+        </div>{{else}}<p>{{aemT "noActivity"}}</p>{{/each}}
+      </section>
+      {{/if}}
+
+      {{#if eventsTab}}
+      <section class="aem-panel">
+        <header><h2>{{aemT "events"}}</h2>{{#if gm}}<button type="button" class="aem-primary" data-aem="event"><i class="fa-solid fa-plus" aria-hidden="true"></i> {{aemT "newEvent"}}</button>{{/if}}</header>
+        {{#each events}}<article class="aem-row aem-event">
+          <div><strong>{{name}}</strong><small>{{label}} · {{aemT "day"}} {{day}}{{#if room}} · {{room}}{{/if}}</small>
+            {{#if note}}<p>{{note}}</p>{{/if}}
+            {{#if change}}<small>{{change}}</small>{{/if}}
+          </div>
+          {{#if @root.gm}}{{#if pending}}<div class="aem-card-actions">
+            <button type="button" class="aem-primary" data-aem="resolve" data-id="{{id}}" data-accept="yes">{{aemT "resolve"}}</button>
+            <button type="button" data-aem="resolve" data-id="{{id}}">{{aemT "decline"}}</button>
+          </div>{{/if}}{{/if}}
+        </article>{{else}}<p>{{aemT "noActivity"}}</p>{{/each}}
+      </section>
+      {{/if}}
+
+      {{#if hotelTab}}
+      <section class="aem-panel aem-hotel">
+        <header><h2><i class="fa-solid fa-bell-concierge" aria-hidden="true"></i> Hotel Tales</h2>
+          <div class="aem-card-actions">
+            {{#if hotel.connected}}<button type="button" data-aem="openHotel">{{aemT "openHotel"}}</button>{{/if}}
+            <button type="button" class="aem-icon" data-aem="refresh" title="{{aemT "refresh"}}" aria-label="{{aemT "refresh"}}"><i class="fa-solid fa-rotate" aria-hidden="true"></i></button>
+          </div>
+        </header>
+        {{#if hotel.connected}}
+          <p>{{aemT "hotelHelp"}}</p>
+          {{#if hotel.linked}}<h3>{{hotel.building}}</h3>{{/if}}
+          {{#if hotel.day}}<div class="aem-hotel-metrics">
+            <span><i class="fa-solid fa-sun" aria-hidden="true"></i> {{aemT "day"}} {{hotel.day}} · {{hotel.period}}</span>
+            {{#if hotel.showEconomy}}<span><i class="fa-solid fa-coins" aria-hidden="true"></i> {{aemT "treasury"}} · {{hotel.cash}}</span>
+              <span><i class="fa-solid fa-star" aria-hidden="true"></i> {{aemT "prestige"}} · {{hotel.prestige}}</span>{{/if}}
+          </div>{{/if}}
+          {{#if gm}}
+          <div class="aem-toolbar">
+            <button type="button" class="aem-primary" data-aem="hotelLink"><i class="fa-solid fa-file-import" aria-hidden="true"></i> {{aemT "importPlan"}}</button>
+            {{#if hotel.hasNewGuests}}<button type="button" data-aem="hotelGuests"><i class="fa-solid fa-users" aria-hidden="true"></i> {{aemT "importGuests"}}</button>{{/if}}
+          </div>
+          {{/if}}
+        {{else}}
+          <p>{{#if hotelActive}}{{aemT "hotelUnavailable"}}{{else}}{{aemT "noHotel"}}{{/if}}</p>
+        {{/if}}
+        {{#if hotel.linked}}{{#if gm}}
+          <div class="aem-clock">
+            <h3>{{aemT "hotelClock"}}</h3>
+            {{#if hotel.connected}}<p>{{aemT "hotelClockHelp"}}</p>{{/if}}
+            <div class="aem-toolbar">
+              {{#if hotel.follow}}
+                {{#if hotel.canSync}}<button type="button" class="aem-primary" data-aem="hotelSync">{{aemT "syncClock"}} · {{hotel.elapsed}}</button>{{/if}}
+                {{#if hotel.behind}}<button type="button" data-aem="hotelClock">{{aemT "resetClock"}}</button>{{/if}}
+                <button type="button" data-aem="hotelLocal">{{aemT "localClock"}}</button>
+              {{else}}
+                {{#if hotel.clockReady}}<button type="button" data-aem="hotelClock">{{aemT "followClock"}}</button>{{/if}}
+              {{/if}}
+              <button type="button" data-aem="hotelDisconnect">{{aemT "disconnect"}}</button>
+            </div>
+          </div>
+        {{/if}}{{/if}}
+        {{#if hotel.guests}}<div class="aem-cards">
+          {{#each hotel.guests}}<article class="aem-person">
+            <div class="aem-avatar">{{#if portrait}}<img src="{{portrait}}" alt="" loading="lazy">{{else}}<i class="fa-solid fa-user" aria-hidden="true"></i>{{/if}}</div>
+            <div><h3>{{name}}</h3><small>{{role}}{{#if roomName}} · {{roomName}}{{/if}}</small></div>
+            <span class="aem-status {{#if canTalk}}open{{else}}planned{{/if}}">{{#if busy}}{{aemT "busy"}}{{else if present}}{{aemT "here"}}{{else}}{{aemT "absent"}}{{/if}}</span>
+            <div class="aem-card-actions">
+              {{#if imported}}<small>{{aemT "guestLinked"}}</small>{{/if}}
+              <button type="button" data-aem="talk" data-id="{{id}}" {{#unless canTalk}}disabled{{/unless}}>{{aemT "talk"}}</button>
+            </div>
+          </article>{{/each}}
+        </div>{{/if}}
+      </section>
+      {{/if}}
+    </div>
+    {{else}}<div class="aem-empty aem-welcome"><i class="fa-solid fa-house-flag" aria-hidden="true"></i><p>{{aemT "noPlaces"}}</p>
+      {{#if gm}}<button type="button" class="aem-primary" data-aem="newPlace">{{aemT "newPlace"}}</button>{{/if}}
+    </div>{{/if}}
+  </main>
+</div>
