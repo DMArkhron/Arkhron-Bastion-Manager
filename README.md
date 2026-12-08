@@ -17,6 +17,14 @@ Manifest: https://raw.githubusercontent.com/DMArkhron/Arkhron-Bastion-Manager/ma
 
 Enable Arkhron Hub and Bastion Manager in a D&D5e world. Open the Hub, click Bastion Manager, then create a bastion as GM.
 
+### 0.4.0 — Bastion management
+
+- The overview shows the current bastion day, treasury, active facility orders and recent activity.
+- The active GM recruits workers, guards and residents by name. Linking a world NPC sheet is optional. Hiring fees come from the bastion treasury.
+- In the Workshop, assign a worker and set the product, quantity, lead time, material cost and unit price. Sell finished batches from stock to credit the treasury. A worker can handle one active batch at a time.
+- Advance the bastion by a chosen number of days. This updates Workshop production and advances native D&D5e orders for linked characters. Native results use the system's chat summary. The bastion day and treasury are local to the bastion, with separate accounting from the world calendar and character purses.
+- Native staff assignments remain available in the Inhabitants tab. Guard and resident records have roster roles.
+
 ### 0.2.0 — Facilities and orders
 
 - Create basic facilities directly or drag a native facility from the Items directory or compendium onto its owner's drop zone.

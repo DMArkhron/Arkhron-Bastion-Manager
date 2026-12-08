@@ -19,30 +19,71 @@
       <footer><button type="button" data-cancel>{{abmT "Cancel"}}</button><button type="submit" class="abm-primary"><i class="fa-solid fa-floppy-disk"></i> {{abmT "Save"}}</button></footer>
     </form>
     {{else if hasBastion}}
-    <header class="abm-hero">{{#if selected.cover}}<img src="{{selected.cover}}" alt="">{{/if}}<div class="abm-hero-copy"><i class="fa-solid fa-chess-rook"></i><div><small>{{abmT "Bastions"}}</small><h2>{{selected.name}}</h2></div>{{#if gm}}<button type="button" data-edit><i class="fa-solid fa-pen"></i> {{abmT "Edit bastion"}}</button>{{/if}}</div></header>
+    <header class="abm-hero">{{#if selected.cover}}<img src="{{selected.cover}}" alt="">{{/if}}<div class="abm-hero-copy"><i class="fa-solid fa-chess-rook"></i><div><h2>{{selected.name}}</h2><small>{{abmT "Day"}} {{management.day}} · <i class="fa-solid fa-coins"></i> {{management.gold}} {{abmT "gp"}}</small></div>{{#if gm}}<button type="button" data-edit><i class="fa-solid fa-pen"></i> {{abmT "Edit bastion"}}</button>{{/if}}</div></header>
+    {{#if canManage}}
+    <div class="abm-command">
+      <button type="button" data-manage="advance" data-days="1" class="abm-primary"><i class="fa-solid fa-hourglass-half"></i> {{abmT "Advance time"}}</button>
+      <button type="button" data-manage="advance" data-days="7"><i class="fa-solid fa-calendar-days"></i> {{abmT "Advance a week"}}</button>
+      <button type="button" data-manage="hire"><i class="fa-solid fa-user-plus"></i> {{abmT "Recruit"}}</button>
+      <button type="button" data-manage="fund"><i class="fa-solid fa-coins"></i> {{abmT "Adjust treasury"}}</button>
+    </div>
+    {{/if}}
     <nav class="abm-tabs">{{#each tabs}}<button type="button" data-tab="{{id}}" class="{{#if active}}active{{/if}}"><i class="fa-solid {{icon}}"></i> {{label}}</button>{{/each}}</nav>
     <div class="abm-content">
       {{#if overview}}
       {{#if selected.description}}<p class="abm-description">{{selected.description}}</p>{{/if}}
-      <div class="abm-stats">
-        <article><i class="fa-solid fa-house"></i><strong>{{counts.basic}}</strong><small>{{abmT "Basic facilities"}}</small></article>
-        <article><i class="fa-solid fa-star"></i><strong>{{counts.special}}</strong><small>{{abmT "Special facilities"}}</small></article>
-        <article><i class="fa-solid fa-people-group"></i><strong>{{counts.hirelings}}</strong><small>{{abmT "Hirelings"}}</small></article>
-        <article><i class="fa-solid fa-shield"></i><strong>{{counts.defenders}}</strong><small>{{abmT "Defenders"}}</small></article>
+      <div class="abm-overview-grid">
+        <button type="button" class="abm-tile" data-tab="facilities"><i class="fa-solid fa-hammer"></i><span>{{abmT "Facilities"}}</span><strong>{{facilities.length}}</strong></button>
+        <button type="button" class="abm-tile" data-tab="inhabitants"><i class="fa-solid fa-people-group"></i><span>{{abmT "Recruits"}}</span><strong>{{management.people.length}}</strong></button>
+        <button type="button" class="abm-tile" data-tab="workshop"><i class="fa-solid fa-boxes-stacked"></i><span>{{abmT "Batches"}}</span><strong>{{management.jobs.length}}</strong></button>
+      </div>
+      <div class="abm-overview-grid">
+        <section class="abm-roster"><h3>{{abmT "Active orders"}}</h3>
+          {{#each nativeProjects}}<div class="abm-event"><i class="fa-solid fa-hammer"></i><strong>{{name}}</strong><span>{{#if progress}}{{progress.value}} / {{progress.max}} {{abmT "Days"}}{{else}}{{status}}{{/if}}</span></div>{{else}}<p class="abm-muted">{{abmT "No active orders"}}</p>{{/each}}
+        </section>
+        <section class="abm-roster"><h3>{{abmT "Activity log"}}</h3>
+          {{#each management.history}}<div class="abm-event"><small>{{abmT "Day"}} {{day}}</small><div><strong>{{label}}</strong>{{#if name}}<small>{{name}}</small>{{/if}}</div>{{#if hasAmount}}<span>{{amount}}</span>{{/if}}</div>{{else}}<p class="abm-muted">{{abmT "No activity yet"}}</p>{{/each}}
+        </section>
       </div>
       <h3>{{abmT "Owners"}}</h3><div class="abm-owner-grid">{{#each owners}}<article class="abm-owner"><img src="{{img}}" alt=""><div><strong>{{name}}</strong><small>{{abmT "Level"}} {{level}}</small><small>{{abmT "Special facilities"}}: {{special}} / {{slots}}</small></div><button type="button" data-owner="{{id}}" title="{{abmT "Native character sheet"}}"><i class="fa-solid fa-address-card"></i></button></article>{{/each}}</div>
-      <p class="abm-muted">{{abmT "Owner-only facilities are shown according to Foundry permissions."}}</p>
       {{/if}}
       {{#if facilitiesTab}}
       {{#each owners}}<section class="abm-owner-facilities"><h3>{{name}} <small>{{special}} / {{slots}}</small></h3>{{#if editable}}<div class="abm-facility-tools"><button type="button" data-add-basic="{{id}}"><i class="fa-solid fa-plus"></i> {{abmT "New basic facility"}}</button><div class="abm-drop" data-facility-drop="{{id}}"><i class="fa-solid fa-download"></i> {{abmT "Drop a facility item here"}}</div></div>{{/if}}<div class="abm-facility-grid">
       {{#each facilities}}<article class="abm-facility"><img src="{{img}}" alt=""><div><strong>{{name}}</strong><small>{{typeLabel}} · {{sizeLabel}}</small><span class="abm-status {{statusClass}}">{{status}}</span><small>{{orderLabel}}</small>{{#if progress}}<div class="abm-progress"><span style="width:{{progress.pct}}%"></span></div><small>{{progress.value}} / {{progress.max}}</small>{{/if}}{{#if editable}}<div class="abm-order-actions">{{#each actions}}<button type="button" data-order="{{id}}" data-item="{{../id}}" data-actor="{{../ownerId}}" {{#unless enabled}}disabled{{/unless}}>{{name}}</button>{{/each}}</div>{{/if}}</div><button type="button" data-facility="{{id}}" data-actor="{{ownerId}}" title="{{abmT "Open facility"}}"><i class="fa-solid fa-arrow-up-right-from-square"></i></button></article>
       {{else}}<p class="abm-muted">{{abmT "No facilities"}}</p>{{/each}}</div><button type="button" data-owner="{{id}}"><i class="fa-solid fa-address-card"></i> {{abmT "Native character sheet"}}</button></section>{{/each}}
-      <p class="abm-muted">{{abmT "Add facilities on the native D&D5e character sheet."}}</p>
       {{/if}}
       {{#if inhabitants}}
+      <section class="abm-roster">
+        <header><h3>{{abmT "Recruits"}}</h3>{{#if canManage}}<button class="abm-primary" type="button" data-manage="hire"><i class="fa-solid fa-user-plus"></i> {{abmT "Recruit"}}</button>{{/if}}</header>
+        <div class="abm-recruits">
+          {{#each management.people}}
+          <article class="abm-recruit">
+            {{#if img}}<img src="{{img}}" alt="">{{else}}<div class="abm-portrait"><i class="fa-solid fa-user"></i></div>{{/if}}
+            <div><strong>{{name}}</strong><small>{{roleLabel}}{{#if busy}} · {{abmT "Producing"}}{{/if}}</small></div>
+            {{#if actor}}<button type="button" data-npc="{{actor}}" title="{{abmT "Open NPC"}}" aria-label="{{abmT "Open NPC"}}"><i class="fa-solid fa-address-card"></i></button>{{/if}}
+            {{#if ../canManage}}{{#unless busy}}<button type="button" data-manage="dismiss" data-id="{{id}}" title="{{abmT "Dismiss"}}" aria-label="{{abmT "Dismiss"}}"><i class="fa-solid fa-user-minus"></i></button>{{/unless}}{{/if}}
+          </article>
+          {{else}}<p class="abm-muted">{{abmT "Recruit a worker, guard or resident. An NPC sheet is optional."}}</p>{{/each}}
+        </div>
+      </section>
       <div class="abm-stats"><article><i class="fa-solid fa-people-group"></i><strong>{{counts.hirelings}}</strong><small>{{abmT "Hirelings"}}</small></article><article><i class="fa-solid fa-shield"></i><strong>{{counts.defenders}}</strong><small>{{abmT "Defenders"}}</small></article></div>
       <section class="abm-roster"><header><h3>{{abmT "Residents"}}</h3>{{#if gm}}<button type="button" data-resident="add"><i class="fa-solid fa-plus"></i> {{abmT "Assign NPC"}}</button>{{/if}}</header><div class="abm-roster-grid">{{#each residents}}<article class="abm-person">{{#if img}}<img src="{{img}}" alt="">{{else}}<i class="fa-solid fa-user"></i>{{/if}}<span>{{name}}</span>{{#if visible}}<button type="button" data-npc="{{uuid}}" title="{{abmT "Open NPC"}}"><i class="fa-solid fa-address-card"></i></button>{{/if}}{{#if ../gm}}<button type="button" data-resident="remove" data-uuid="{{uuid}}" title="{{abmT "Remove assignment"}}"><i class="fa-solid fa-xmark"></i></button>{{/if}}</article>{{else}}<p class="abm-muted">{{abmT "No assignments"}}</p>{{/each}}</div></section>
       {{#each facilities}}<section class="abm-roster"><header><h3>{{name}}</h3><button type="button" data-facility="{{id}}" data-actor="{{ownerId}}" title="{{abmT "Open facility"}}"><i class="fa-solid fa-arrow-up-right-from-square"></i></button></header>{{#each staff}}<div class="abm-staff-group"><header><strong>{{label}} ({{entries.length}} / {{max}})</strong>{{#if canAdd}}<button type="button" data-staff="{{key}}" data-item="{{../id}}" data-actor="{{../ownerId}}"><i class="fa-solid fa-plus"></i> {{abmT "Assign NPC"}}</button>{{/if}}</header><div class="abm-roster-grid">{{#each entries}}<article class="abm-person">{{#if img}}<img src="{{img}}" alt="">{{else}}<i class="fa-solid fa-user"></i>{{/if}}<span>{{name}}</span>{{#if visible}}<button type="button" data-npc="{{uuid}}" title="{{abmT "Open NPC"}}"><i class="fa-solid fa-address-card"></i></button>{{/if}}{{#if ../../editable}}<button type="button" data-staff="{{../key}}" data-item="{{../../id}}" data-actor="{{../../ownerId}}" data-remove="true" data-uuid="{{uuid}}" title="{{abmT "Remove assignment"}}"><i class="fa-solid fa-xmark"></i></button>{{/if}}</article>{{else}}<p class="abm-muted">{{abmT "No assignments"}}</p>{{/each}}</div></div>{{/each}}</section>{{/each}}
+      {{/if}}
+      {{#if workshop}}
+      <section class="abm-roster">
+        <header><h3>{{abmT "Production and stock"}}</h3>{{#if canManage}}<button type="button" class="abm-primary" data-manage="produce" {{#unless management.workers}}disabled{{/unless}}><i class="fa-solid fa-hammer"></i> {{abmT "Start production"}}</button>{{/if}}</header>
+        {{#if canManage}}{{#unless management.workers}}<p class="abm-muted">{{abmT "Recruit an available worker first."}}</p>{{/unless}}{{/if}}
+        <div class="abm-workshop-grid">
+          {{#each management.jobs}}
+          <article class="abm-batch">
+            <header><i class="fa-solid fa-box"></i><div><h3>{{name}}</h3><small>{{workerName}}</small></div><strong>×{{quantity}}</strong></header>
+            {{#if remaining}}<div class="abm-progress" role="progressbar" aria-valuenow="{{pct}}"><span style="width:{{pct}}%"></span></div><small>{{abmT "Days remaining"}} · {{remaining}}</small>
+            {{else}}<span class="abm-status">{{abmT "Ready to sell"}}</span>{{#if ../canManage}}<button type="button" data-manage="sell" data-id="{{id}}" class="abm-primary"><i class="fa-solid fa-coins"></i> {{abmT "Sell batch"}} · {{value}} {{abmT "gp"}}</button>{{/if}}{{/if}}
+          </article>
+          {{else}}<p class="abm-muted">{{abmT "No batches in production or stock."}}</p>{{/each}}
+        </div>
+      </section>
       {{/if}}
       {{#if mapTab}}
       {{#if scene}}<article class="abm-map">{{#if scene.img}}<img src="{{scene.img}}" alt="">{{/if}}<h3>{{scene.name}}</h3><button type="button" class="abm-primary" data-scene="{{scene.id}}"><i class="fa-solid fa-map"></i> {{abmT "Open scene"}}</button></article>{{else}}<div class="abm-empty"><i class="fa-solid fa-map"></i><h3>{{abmT "No scene"}}</h3></div>{{/if}}

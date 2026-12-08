@@ -1,8 +1,8 @@
 {
   "id": "arkhron-bastion-manager",
   "title": "Arkhron [D&D5e] — Bastion Manager",
-  "description": "A visual dashboard for D&D 2024 bastions, their owners, facilities and maps.",
-  "version": "0.3.0",
+  "description": "Manage D&D 2024 bastions, recruit staff, produce goods and advance facility orders.",
+  "version": "0.4.0",
   "authors": [{"name": "DM Arkhron"}],
   "compatibility": {"minimum": "14", "verified": "14", "maximum": "14"},
   "relationships": {
@@ -13,7 +13,7 @@
   "styles": ["styles/bastion.css"],
   "url": "https://github.com/DMArkhron/Arkhron-Bastion-Manager",
   "manifest": "https://raw.githubusercontent.com/DMArkhron/Arkhron-Bastion-Manager/main/module.json",
-  "download": "https://raw.githubusercontent.com/DMArkhron/Arkhron-Bastion-Manager/main/dist/arkhron-bastion-manager-v0.3.0.zip",
+  "download": "https://raw.githubusercontent.com/DMArkhron/Arkhron-Bastion-Manager/main/dist/arkhron-bastion-manager-v0.4.0.zip",
   "readme": "https://github.com/DMArkhron/Arkhron-Bastion-Manager#readme",
   "bugs": "https://github.com/DMArkhron/Arkhron-Bastion-Manager/issues"
 }
