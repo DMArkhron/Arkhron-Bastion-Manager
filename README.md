@@ -1,44 +1,67 @@
-# Arkhron [D&D5e] — Bastion Manager
+# 🏰 Arkhron — Bastion Manager — Foundry VTT
 
-Free release for Foundry VTT V14 and D&D5e 5.3.0+. Requires Arkhron Hub 0.8.5 or later.
+Gerencie bastiões compartilhados e acompanhe instalações, pessoal, produção e tesouraria em D&D5e.
 
-## Features
+## ✨ Por que usar?
 
-- GM creates a named bastion, description, cover image, linked character owners and optional scene.
-- Shared bastions may be linked to multiple characters. Journal ownership limits visibility to linked character owners; GMs manage all bastions.
-- Dashboard reads native D&D5e facility items, construction and order progress, hirelings and defenders without duplicating or replacing character data.
-- Open native character/facility sheets and linked scene from the dashboard.
-- English by default; Brazilian Portuguese, Spanish, Russian, German, French and Italian available.
-- All launcher controls live in the Arkhron Hub.
+Concentre a administração da base do grupo, do progresso das ordens à venda da produção.
 
-## Installation
+## 🎯 Principais recursos
 
-Manifest: https://raw.githubusercontent.com/DMArkhron/Arkhron-Bastion-Manager/main/module.json
+- 🏰 **Painel do bastião** — Vincule personagens, capa e cena e acompanhe o dia local, tesouraria e atividade.
+- 🛠️ **Instalações nativas** — Consulte instalações, contrate pessoal e emita ordens disponíveis pelo sistema.
+- 👥 **Habitantes** — Recrute trabalhadores, guardas e residentes, com vínculo opcional a um NPC do mundo.
+- 📦 **Oficina** — Organize lotes por produto, prazo e custo, e venda o estoque produzido.
+- 📅 **Avanço de dias** — Atualize a produção e o progresso das ordens dos personagens vinculados.
 
-Enable Arkhron Hub and Bastion Manager in a D&D5e world. Open the Hub, click Bastion Manager, then create a bastion as GM.
+## ⚙️ Compatibilidade
 
-### 0.4.0 — Bastion management
+| Requisito | Versão |
+| --- | --- |
+| Foundry VTT | 14 |
+| Arkhron — Bastion Manager | 0.4.0 |
+| D&D5e | 5.3.0 ou superior |
+| [Arkhron Hub](https://github.com/DMArkhron/Arkhron-Hub) | 0.8.5 ou superior |
 
-- The overview shows the current bastion day, treasury, active facility orders and recent activity.
-- The active GM recruits workers, guards and residents by name. Linking a world NPC sheet is optional. Hiring fees come from the bastion treasury.
-- In the Workshop, assign a worker and set the product, quantity, lead time, material cost and unit price. Sell finished batches from stock to credit the treasury. A worker can handle one active batch at a time.
-- Advance the bastion by a chosen number of days. This updates Workshop production and advances native D&D5e orders for linked characters. Native results use the system's chat summary. The bastion day and treasury are local to the bastion, with separate accounting from the world calendar and character purses.
-- Native staff assignments remain available in the Inhabitants tab. Guard and resident records have roster roles.
+## 📦 Instalação
 
-### 0.2.0 — Facilities and orders
+1. Na tela inicial do Foundry, abra **Módulos Adicionais → Instalar Módulo**.
+2. Cole o endereço abaixo no campo **Manifest URL**.
+3. Clique em **Instalar** e aguarde o download.
+4. Abra o mundo e ative o **Arkhron Hub** e o **Arkhron — Bastion Manager** em **Gerenciar Módulos**.
 
-- Create basic facilities directly or drag a native facility from the Items directory or compendium onto its owner's drop zone.
-- Special facilities are limited by the native character level and facility slots.
-- Issue available native orders, including construction and enlargement, directly from the facility card. The system handles its normal dialogs, payments and progress. The module does not advance time or reproduce paid DMG content.
+```text
+https://raw.githubusercontent.com/DMArkhron/Arkhron-Bastion-Manager/main/module.json
+```
 
-### 0.3.0 — Inhabitants
+### Instalação manual
 
-- Assign existing world NPC actors to native hireling and defender slots. Owners may manage accessible NPCs; GMs can assign any world NPC.
-- Track additional residents separately at bastion level, managed by the GM. Open accessible NPC sheets and remove assignments without deleting actors.
-- Existing NPC ownership is unchanged; private actor details are not displayed to users lacking permission. Facility capacities and native UUID arrays are preserved.
+1. Baixe o [ZIP da versão 0.4.0](https://raw.githubusercontent.com/DMArkhron/Arkhron-Bastion-Manager/main/dist/arkhron-bastion-manager-v0.4.0.zip).
+2. Com o Foundry fechado, extraia o conteúdo para `Data/modules/arkhron-bastion-manager`.
+3. Confira se o manifesto está em `Data/modules/arkhron-bastion-manager/module.json`.
+4. Abra o Foundry e ative o módulo no mundo.
 
-## Development
+## 🎮 Primeiros passos
 
-`node --test tests/*.test.mjs`
+- No Hub, abra **Bastion Manager** como mestre e crie um bastião.
+- Vincule os proprietários e configure instalações, pessoal e oficina.
+- Antes de avançar dias, confira os lotes e ordens pendentes.
 
-This is an independent, unofficial add-on. D&D and Foundry VTT are trademarks of their respective owners. No paid DMG content is included.
+O dia e o saldo do bastião são locais. Os proprietários vinculados podem consultar o bastião conforme as permissões, e o mestre administra o conjunto. Testes: `node --test tests/*.test.mjs`.
+
+## 🔄 Atualizações
+
+Use **Atualizar** em **Módulos Adicionais** na tela inicial do Foundry. Confira a compatibilidade do manifesto e consulte as [releases](https://github.com/DMArkhron/Arkhron-Bastion-Manager/releases) quando houver notas da versão.
+
+## 🐛 Problemas e sugestões
+
+Abra uma [**Issue**](https://github.com/DMArkhron/Arkhron-Bastion-Manager/issues) e inclua, quando possível:
+
+- As versões do Foundry, do sistema de jogo e do módulo.
+- Os passos para reproduzir o problema.
+- Uma captura de tela ou mensagem relevante.
+- Os outros módulos ativos no mundo.
+
+## 👤 Créditos
+
+**Desenvolvido por DM Arkhron** como módulo independente para o Foundry VTT.
