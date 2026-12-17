@@ -1,19 +1,47 @@
 {
   "id": "arkhron-bastion-manager",
-  "title": "Arkhron [D&D5e] — Bastion Manager",
+  "title": "Arkhron [D&D5e] - Bastion Manager",
   "description": "Manage D&D 2024 bastions, recruit staff, produce goods and advance facility orders.",
-  "version": "0.4.0",
-  "authors": [{"name": "DM Arkhron"}],
-  "compatibility": {"minimum": "14", "verified": "14", "maximum": "14"},
-  "relationships": {
-    "systems": [{"id": "dnd5e", "type": "system", "compatibility": {"minimum": "5.3.0", "verified": "5.3.0"}}],
-    "requires": [{"id": "arkhron-hub", "type": "module", "manifest": "https://raw.githubusercontent.com/DMArkhron/Arkhron-Hub/main/module.json", "compatibility": {"minimum": "0.8.5"}}]
+  "version": "0.4.1",
+  "authors": [
+    {
+      "name": "DM Arkhron"
+    }
+  ],
+  "compatibility": {
+    "minimum": "13.341",
+    "maximum": "14"
   },
-  "esmodules": ["scripts/main.mjs"],
-  "styles": ["styles/bastion.css"],
+  "relationships": {
+    "systems": [
+      {
+        "id": "dnd5e",
+        "type": "system",
+        "compatibility": {
+          "minimum": "5.0.4"
+        }
+      }
+    ],
+    "requires": [
+      {
+        "id": "arkhron-hub",
+        "type": "module",
+        "manifest": "https://raw.githubusercontent.com/DMArkhron/Arkhron-Hub/main/module.json",
+        "compatibility": {
+          "minimum": "0.8.5"
+        }
+      }
+    ]
+  },
+  "esmodules": [
+    "scripts/main.mjs"
+  ],
+  "styles": [
+    "styles/bastion.css"
+  ],
   "url": "https://github.com/DMArkhron/Arkhron-Bastion-Manager",
   "manifest": "https://raw.githubusercontent.com/DMArkhron/Arkhron-Bastion-Manager/main/module.json",
-  "download": "https://raw.githubusercontent.com/DMArkhron/Arkhron-Bastion-Manager/main/dist/arkhron-bastion-manager-v0.4.0.zip",
+  "download": "https://github.com/DMArkhron/Arkhron-Bastion-Manager/releases/download/v0.4.1/arkhron-bastion-manager-v0.4.1.zip",
   "readme": "https://github.com/DMArkhron/Arkhron-Bastion-Manager#readme",
   "bugs": "https://github.com/DMArkhron/Arkhron-Bastion-Manager/issues"
 }
