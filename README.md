@@ -1,6 +1,6 @@
 # Arkhron — Establishment Manager
 
-Experimental edition for Foundry VTT 14. Runs with any game system. Requires Arkhron Hub 0.8.5 or later. English is the default language. The module also supports Brazilian Portuguese, Spanish, Russian, German, French and Italian.
+Experimental edition with declared support for Foundry VTT 13.341 through V14. Runs with any game system. Requires Arkhron Hub 0.8.5 or later. English is the default language. The module also supports Brazilian Portuguese, Spanish, Russian, German, French and Italian.
 
 This branch has its own package ID, `arkhron-establishment-manager`. The original D&D5e Bastion Manager is available in the main branch under its own ID.
 
