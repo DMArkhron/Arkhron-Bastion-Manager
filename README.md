@@ -18,9 +18,9 @@ Concentre a administração da base do grupo, do progresso das ordens à venda d
 
 | Requisito | Versão |
 | --- | --- |
-| Foundry VTT | 14 |
-| Arkhron — Bastion Manager | 0.4.0 |
-| D&D5e | 5.3.0 ou superior |
+| Foundry VTT | 13.341 até V14 (faixa declarada no manifesto) |
+| Arkhron — Bastion Manager | 0.4.1 |
+| D&D5e | 5.0.4 ou superior |
 | [Arkhron Hub](https://github.com/DMArkhron/Arkhron-Hub) | 0.8.5 ou superior |
 
 ## 📦 Instalação
@@ -36,7 +36,7 @@ https://raw.githubusercontent.com/DMArkhron/Arkhron-Bastion-Manager/main/module.
 
 ### Instalação manual
 
-1. Baixe o [ZIP da versão 0.4.0](https://raw.githubusercontent.com/DMArkhron/Arkhron-Bastion-Manager/main/dist/arkhron-bastion-manager-v0.4.0.zip).
+1. Baixe o [ZIP da versão 0.4.1](https://github.com/DMArkhron/Arkhron-Bastion-Manager/releases/download/v0.4.1/arkhron-bastion-manager-v0.4.1.zip).
 2. Com o Foundry fechado, extraia o conteúdo para `Data/modules/arkhron-bastion-manager`.
 3. Confira se o manifesto está em `Data/modules/arkhron-bastion-manager/module.json`.
 4. Abra o Foundry e ative o módulo no mundo.
