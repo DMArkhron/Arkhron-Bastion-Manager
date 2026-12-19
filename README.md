@@ -1,5 +1,7 @@
 # 🏰 Arkhron — Bastion Manager — Foundry VTT
 
+[Português (Brasil)](README.md) · [English](README-EN.md) · [Español](README-ES.md) · [Русский](README-RU.md) · [Deutsch](README-DE.md) · [Français](README-FR.md) · [Italiano](README-IT.md)
+
 Gerencie bastiões compartilhados e acompanhe instalações, pessoal, produção e tesouraria em D&D5e.
 
 ## ✨ Por que usar?
