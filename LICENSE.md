@@ -1,0 +1,19 @@
+# Licença Arkhron de uso e distribuição gratuita v1.0
+
+© DM Arkhron
+
+Esta licença se aplica ao código e aos materiais originais deste projeto sobre os quais DM Arkhron detém os direitos necessários, nesta revisão e nas versões que adotarem estes termos. Código, fontes, arte, textos, marcas e outros materiais de terceiros continuam sujeitos às suas próprias licenças e aos direitos de seus titulares. Versões distribuídas anteriormente mantêm os termos que as acompanhavam.
+
+DM Arkhron concede a qualquer pessoa, gratuitamente, permissão para usar, copiar, modificar e redistribuir o material abrangido, inclusive em versões modificadas, desde que a distribuição e o acesso ao material sejam gratuitos e que os avisos de autoria e esta licença acompanhem cada cópia ou parte substancial. O material abrangido deve continuar disponível aos destinatários sob estes termos.
+
+Sem autorização prévia por escrito do titular dos direitos, você não pode vender, revender, alugar ou cobrar pelo acesso, download, instalação ou licença de uma cópia do material abrangido, original ou modificado. A proibição inclui colocar o material atrás de um paywall, oferecê-lo como benefício exclusivo de assinatura, exigir uma doação para liberá-lo ou incluí-lo como parte de um pacote vendido. Doações voluntárias que não condicionam o acesso são permitidas.
+
+Você pode usar o material em mesas gratuitas, pagas ou comissionadas e cobrar pela condução de sessões. Participar de uma sessão paga na qual o módulo ou sistema é usado é permitido. O pagamento por uma sessão não autoriza vender cópias nem cobrar separadamente pelo acesso ao material.
+
+O material é fornecido no estado em que se encontra, sem garantias, na medida permitida pela legislação aplicável.
+
+As traduções são fornecidas para facilitar a leitura. Em caso de divergência de interpretação, prevalece o texto em português do Brasil.
+
+## Traduções
+
+[Português (Brasil)](LICENSE.md) · [English](LICENSES/Arkhron.en.md) · [Español](LICENSES/Arkhron.es.md) · [Русский](LICENSES/Arkhron.ru.md) · [Deutsch](LICENSES/Arkhron.de.md) · [Français](LICENSES/Arkhron.fr.md) · [Italiano](LICENSES/Arkhron.it.md)
